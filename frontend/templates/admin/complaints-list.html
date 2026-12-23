@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Complaint Management')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('All Complaints')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <div class="surface-card p-3 mb-3">
+        <form th:action="@{/admin/complaints}" method="get" class="row g-2 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Search</label>
+            <input name="keyword" class="form-control form-control-sm" th:value="${keyword}" placeholder="Number, title, user...">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">Department</label>
+            <select name="departmentId" class="form-select form-select-sm">
+              <option value="">All</option>
+              <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}" th:selected="${d.id == departmentId}"></option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">Employee</label>
+            <select name="employeeId" class="form-select form-select-sm">
+              <option value="">All</option>
+              <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.fullName}" th:selected="${e.id == employeeId}"></option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">Priority</label>
+            <select name="priority" class="form-select form-select-sm">
+              <option value="">All</option>
+              <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.displayName}" th:selected="${p == selectedPriority}"></option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Status</label>
+            <select name="status" class="form-select form-select-sm">
+              <option value="">All</option>
+              <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.displayName}" th:selected="${s == selectedStatus}"></option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">From Date</label>
+            <input type="date" name="fromDate" class="form-control form-control-sm" th:value="${fromDate}">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">To Date</label>
+            <input type="date" name="toDate" class="form-control form-control-sm" th:value="${toDate}">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Category</label>
+            <select name="categoryId" class="form-select form-select-sm">
+              <option value="">All</option>
+              <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == categoryId}"></option>
+            </select>
+          </div>
+          <div class="col-md-5 d-flex gap-2">
+            <button class="btn btn-sm btn-primary flex-fill">Apply Filters</button>
+            <a th:href="@{/admin/complaints}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            <a th:href="@{/admin/complaints/export(keyword=${keyword},departmentId=${departmentId},employeeId=${employeeId},categoryId=${categoryId},priority=${selectedPriority},status=${selectedStatus},fromDate=${fromDate},toDate=${toDate})}" class="btn btn-sm btn-outline-success">Export CSV</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="surface-card">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr><th>Reference</th><th>Title</th><th>User</th><th>Department</th><th>Assigned To</th><th>Priority</th><th>Status</th><th>Created</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr th:each="c : ${complaintsPage.content}">
+                <td class="fw-semibold" th:text="${c.complaintNumber}"></td>
+                <td>
+                  <div th:text="${c.title}"></div>
+                  <small class="text-danger fw-semibold" th:if="${c.overdue}">OVERDUE</small>
+                </td>
+                <td th:text="${c.user.fullName}"></td>
+                <td th:text="${c.department.name}"></td>
+                <td th:text="${c.assignedEmployee != null ? c.assignedEmployee.fullName : 'Unassigned'}"></td>
+                <td><span class="status-badge" th:classappend="${c.priority.badgeClass}" th:text="${c.priority.displayName}"></span></td>
+                <td><span class="status-badge" th:classappend="${c.status.badgeClass}" th:text="${c.status.displayName}"></span></td>
+                <td th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}"></td>
+                <td><a class="btn btn-sm btn-primary" th:href="@{/admin/complaints/{id}(id=${c.id})}">Manage</a></td>
+              </tr>
+              <tr th:if="${complaintsPage.empty}">
+                <td colspan="9" class="text-center py-5 text-secondary">No complaints found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <nav th:replace="~{fragments/layout :: pagination(${complaintsPage}, '/admin/complaints')}"></nav>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

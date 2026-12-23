@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports & Analytics')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Reports & Analytics')}"></header>
+    <main class="app-content">
+      <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+        <div>
+          <h2 class="h5 fw-bold mb-0">Institutional Grievance Analytics</h2>
+          <p class="text-secondary small mb-0">Real-time MySQL aggregations across departments, categories, and SLA performance.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a th:href="@{/admin/complaints/export}" class="btn btn-sm btn-outline-success">Export All CSV</a>
+          <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Total Complaints</div><div class="stat-value" th:text="${summary.totalComplaints}">0</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Resolution Rate</div><div class="stat-value text-success"><span th:text="${summary.resolutionPercentage}">0</span>%</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Avg Resolution Time</div><div class="stat-value" th:text="${summary.averageResolutionHours + ' hrs'}">0 hrs</div></div></div>
+        <div class="col-md-3"><div class="stat-card"><div class="stat-label">Overdue Active</div><div class="stat-value text-danger" th:text="${summary.overdueComplaints}">0</div></div></div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-12">
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-3">12-Month Complaint Volume</h3>
+            <canvas id="reportTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-3">Department-wise Volume</h3>
+            <canvas id="reportDeptChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-3">Category-wise Distribution</h3>
+            <canvas id="reportCategoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card p-4">
+        <h3 class="h6 fw-bold mb-2">Metric Definitions</h3>
+        <ul class="small text-secondary mb-0">
+          <li><strong>Resolution Rate:</strong> (Resolved + Closed complaints) / Total complaints &times; 100.</li>
+          <li><strong>Average Resolution Time:</strong> Mean hours elapsed from complaint submission to resolution timestamp.</li>
+          <li><strong>Overdue Calculation:</strong> Active (non-resolved/closed/rejected) complaints past their Expected Resolution Date.</li>
+        </ul>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/charts.js}"></script>
+<script th:inline="javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    const trendData = /*[[${monthlyTrend}]]*/ [];
+    CampusCharts.drawLineChart('reportTrendChart', trendData.map(d => d.label), trendData.map(d => d.count));
+
+    const deptRows = /*[[${deptBreakdown}]]*/ [];
+    CampusCharts.drawBarChart('reportDeptChart', deptRows.map(r => r[0]), deptRows.map(r => r[1]), '#1D4ED8');
+
+    const catRows = /*[[${categoryBreakdown}]]*/ [];
+    CampusCharts.drawDonutChart('reportCategoryChart', catRows.map(r => r[0]), catRows.map(r => r[1]));
+  });
+</script>
+</body>
+</html>

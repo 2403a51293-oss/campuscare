@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Handle Complaint')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Employee Handle Complaint')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <div class="small text-secondary mb-3 d-flex align-items-center gap-2 flex-wrap">
+        <a th:href="@{/employee/complaints}" class="text-secondary">&larr; Back to Queue</a>
+        <span>/</span>
+        <span class="fw-semibold text-primary tabular-nums" th:text="${complaint.complaintNumber}"></span>
+        <button type="button" class="btn btn-sm btn-light border py-0 px-2 copy-reference-btn" th:attr="data-copy-text=${complaint.complaintNumber}" title="Copy complaint reference" aria-label="Copy complaint reference">Copy ID</button>
+        <span class="status-badge" th:classappend="${complaint.priority.badgeClass}" th:text="${complaint.priority.displayName}"></span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="surface-card p-4 mb-4">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+              <span class="small text-secondary tabular-nums" th:text="${complaint.complaintNumber}"></span>
+              <span class="status-badge" th:classappend="${complaint.status.badgeClass}" th:text="${complaint.status.displayName}"></span>
+              <span class="small text-danger fw-semibold" th:if="${complaint.expectedResolutionDate != null}"
+                    th:text="${'SLA Due: ' + #temporals.format(complaint.expectedResolutionDate, 'MMM dd, hh:mm a')}"></span>
+            </div>
+            <h2 class="h4 fw-bold mb-3" th:text="${complaint.title}"></h2>
+            <div class="row g-3 pb-3 mb-3 border-bottom small">
+              <div class="col-md-6"><div class="text-secondary">Complainant</div><div class="fw-semibold" th:text="${complaint.user.fullName}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Contact Phone &amp; Email</div><div class="fw-semibold" th:text="${complaint.user.mobileNumber + ' • ' + complaint.user.email}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Building &amp; Room</div><div class="fw-semibold" th:text="${complaint.building + (complaint.roomNumber != null ? ', Room ' + complaint.roomNumber : '')}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Exact Location</div><div class="fw-semibold" th:text="${complaint.exactLocation}"></div></div>
+            </div>
+            <div class="small fw-semibold mb-1">Reported Issue</div>
+            <p class="small text-secondary mb-0" style="white-space:pre-wrap" th:text="${complaint.description}"></p>
+          </div>
+
+          <div class="surface-card p-4 mb-4" th:if="${!#lists.isEmpty(attachments)}">
+            <h3 class="h6 fw-bold mb-3">Evidence Gallery (<span th:text="${#lists.size(attachments)}">0</span>)</h3>
+            <div class="image-preview-grid">
+              <div class="image-preview-item" th:each="att : ${attachments}">
+                <img th:src="@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     th:attr="data-full-image=@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     data-bs-toggle="modal" data-bs-target="#imageViewerModal" th:alt="${att.originalFilename}">
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card p-4 mb-4">
+            <h3 class="h6 fw-bold mb-3">Activity Timeline</h3>
+            <ul class="timeline">
+              <li class="timeline-item" th:each="h : ${historyList}">
+                <span class="timeline-dot"></span>
+                <div class="small fw-semibold" th:text="${h.newStatus.displayName}"></div>
+                <div class="text-secondary" style="font-size:12px" th:text="${#temporals.format(h.createdAt, 'dd MMM yyyy, hh:mm a')}"></div>
+                <div class="small text-secondary mt-1" th:text="${h.remarks}"></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-2">Comments &amp; Notes</h3>
+            <div class="small text-secondary" th:if="${#lists.isEmpty(comments)}">No comments yet.</div>
+            <div class="mb-2 p-2 bg-light rounded border small" th:each="cm : ${comments}">
+              <strong th:text="${cm.author.fullName}"></strong>
+              <span class="badge text-bg-secondary ms-1" th:if="${cm.internalNote}">Internal</span>
+              <div class="mt-1" th:text="${cm.commentText}"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stitch Right Action Column -->
+        <div class="col-lg-4">
+          <div class="surface-card p-4 mb-4" th:if="${complaint.status.name() == 'ASSIGNED' or complaint.status.name() == 'REOPENED'}">
+            <h3 class="h6 fw-bold mb-1">Accept &amp; Start Work</h3>
+            <p class="small text-secondary mb-3">Acknowledge assignment and transition this ticket to In Progress.</p>
+            <form th:action="@{/employee/complaints/{id}/start(id=${complaint.id})}" method="post">
+              <input name="remarks" class="form-control form-control-sm mb-2" placeholder="Optional initial note">
+              <button class="btn btn-primary btn-sm w-100 fw-semibold">Accept &amp; Start Work</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4 mb-4" th:if="${complaint.status.name() == 'IN_PROGRESS'}">
+            <h3 class="h6 fw-bold mb-2">Post Progress Update</h3>
+            <form th:action="@{/employee/complaints/{id}/progress(id=${complaint.id})}" method="post">
+              <input name="progressNote" class="form-control form-control-sm mb-2" required placeholder="Describe diagnostics or repair progress...">
+              <button class="btn btn-outline-secondary btn-sm w-100 fw-semibold">Post Progress Update</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4 mb-4" th:if="${complaint.status.name() == 'IN_PROGRESS'}">
+            <h3 class="h6 fw-bold mb-2">Mark as Resolved</h3>
+            <form th:action="@{/employee/complaints/{id}/resolve(id=${complaint.id})}" th:object="${resolutionRequest}" method="post" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Resolution Remarks * (min 10 chars)</label>
+                <textarea class="form-control form-control-sm" th:field="*{resolutionRemarks}" rows="3" minlength="10" required placeholder="Summarize root cause and completed repair..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Resolution Proof Images (Optional)</label>
+                <input type="file" name="proofImages" class="form-control form-control-sm" accept="image/jpeg,image/png" multiple>
+              </div>
+              <button class="btn btn-success btn-sm w-100 fw-semibold">Mark as Resolved</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4" th:if="${complaint.status.name() == 'ASSIGNED' or complaint.status.name() == 'IN_PROGRESS'}">
+            <h3 class="h6 fw-bold mb-2">Request Reassignment</h3>
+            <form th:action="@{/employee/complaints/{id}/reassign-request(id=${complaint.id})}" method="post">
+              <input name="reason" class="form-control form-control-sm mb-2" minlength="5" required placeholder="Reason for reassignment request...">
+              <button class="btn btn-outline-warning btn-sm w-100 fw-semibold">Request Reassignment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: imageModal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

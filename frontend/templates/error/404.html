@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('404 Not Found')}"></head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 p-3">
+<div class="surface-card p-4 p-md-5 text-center" style="max-width: 480px;">
+  <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:48px;height:48px;background:#FFEDE3;color:#D97706;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+  <div><span class="status-badge badge-review mb-2">404 &bull; Not Found</span></div>
+  <h1 class="h4 fw-bold mt-2 mb-2" th:text="${errorTitle != null ? errorTitle : 'Page Not Found'}">Page Not Found</h1>
+  <p class="text-secondary small mb-4" th:text="${errorMessage != null ? errorMessage : 'The requested grievance record or page could not be found.'}"></p>
+  <div class="d-flex justify-content-center gap-2">
+    <a th:href="@{/}" class="btn btn-primary btn-sm px-3 fw-semibold">Return Home</a>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary btn-sm px-3 fw-semibold">Go to Dashboard</a>
+  </div>
+</div>
+</body>
+</html>

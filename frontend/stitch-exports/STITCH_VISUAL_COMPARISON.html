@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusCare — Google Stitch vs Integrated App Visual Comparison</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #F7F9FC; color: #172033; margin: 0; padding: 32px; }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    p.sub { color: #667085; margin-top: 0; margin-bottom: 28px; }
+    .pair { background: #fff; border: 1px solid #E4E7EC; border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+    .pair h2 { font-size: 16px; margin: 0 0 12px; color: #101828; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .shot { border: 1px solid #E4E7EC; border-radius: 8px; overflow: hidden; background: #F8FAFC; }
+    .shot-label { padding: 8px 12px; font-size: 12px; font-weight: 600; background: #101828; color: #fff; }
+    .shot-label.app { background: #2455E6; }
+    img { width: 100%; display: block; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>CampusCare — Google Stitch vs. Spring Boot Visual Comparison Gallery</h1>
+  <p class="sub">Project: <code>https://stitch.google.com/projects/13292821049362119358</code> &middot; Viewport: 1440&times;900 &middot; Live App: <code>http://localhost:8080</code></p>
+  <div id="gallery"></div>
+  <script>
+    const screens = [
+      ['01-landing', '01. Landing Page'],
+      ['02-login', '02. Login Page'],
+      ['03-register', '03. Registration Page'],
+      ['04-forgot-password', '04. Password Recovery'],
+      ['05-user-dashboard', '05. Student Dashboard'],
+      ['06-submit-complaint', '06. Submit Complaint'],
+      ['07-my-complaints', '07. My Complaints'],
+      ['08-complaint-details', '08. Complaint Details & Timeline'],
+      ['09-user-profile', '09. User Profile & Security'],
+      ['10-admin-dashboard', '10. Admin Dashboard'],
+      ['11-all-complaints', '11. Admin All Complaints'],
+      ['12-admin-review', '12. Admin Complaint Review & Assignment'],
+      ['13-dept-emp', '13. Department & Employee Management'],
+      ['14-reports', '14. Reports & Analytics'],
+      ['15-employee-dashboard', '15. Employee Dashboard'],
+      ['16-employee-handle', '16. Employee Handle Complaint'],
+      ['17-notifications', '17. Notification Center'],
+      ['18-access-denied', '18. Access Denied (403)'],
+      ['19-admin-users', '19. Admin User Management'],
+      ['20-admin-feedback', '20. Admin Feedback Management'],
+      ['21-admin-audit-settings', '21. Admin Audit Logs & Settings'],
+      ['22-employee-performance', '22. Employee Performance']
+    ];
+    const container = document.getElementById('gallery');
+    screens.forEach(([slug, title]) => {
+      const div = document.createElement('section');
+      div.className = 'pair';
+      div.innerHTML = `<h2>${title}</h2>
+        <div class="grid">
+          <div class="shot"><div class="shot-label">Original Google Stitch Design</div><img src="screenshots/stitch-${slug}.png" alt="Stitch ${title}"></div>
+          <div class="shot"><div class="shot-label app">Integrated Spring Boot + Thymeleaf</div><img src="screenshots/app-${slug}.png" alt="App ${title}"></div>
+        </div>`;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>

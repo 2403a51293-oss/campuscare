@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Employee Dashboard')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Employee Dashboard')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <!-- Stitch Deep Navy Employee Hero Banner -->
+      <div class="hero-dark-banner mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <span class="badge bg-secondary bg-opacity-25 text-light tabular-nums" th:text="${user.employeeId}">EMP-001</span>
+            <span class="badge bg-primary" th:text="${user.department != null ? user.department.name : 'Department'}">Department</span>
+          </div>
+          <h2 class="h4 fw-bold text-white mb-1">Welcome back, <span th:text="${user.fullName}">Staff</span></h2>
+          <p class="small mb-0" style="color:#BFC6DC">
+            You have <strong class="text-white" th:text="${stats.assigned}">0</strong> newly assigned tickets and
+            <strong class="text-white" th:text="${stats.overdue}">0</strong> overdue SLA items.
+          </p>
+        </div>
+        <a th:href="@{/employee/complaints}" class="btn btn-primary fw-semibold px-4">Open Assigned Queue</a>
+      </div>
+
+      <!-- 7 Stitch KPI Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">Total Assigned</div><div class="stat-value" th:text="${stats.total}">0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">New Assigned</div><div class="stat-value text-primary" th:text="${stats.assigned}">0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-value text-warning" th:text="${stats.inProgress}">0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">Resolved</div><div class="stat-value text-success" th:text="${stats.resolved}">0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label text-danger">Overdue</div><div class="stat-value text-danger" th:text="${stats.overdue}">0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">Avg Time (hrs)</div><div class="stat-value" th:text="${avgResolutionHours}">0.0</div></div></div>
+        <div class="col-6 col-md-4 col-lg"><div class="stat-card"><div class="stat-label">Rating</div><div class="stat-value" th:text="${avgRating + ' / 5'}">0.0</div></div></div>
+      </div>
+
+      <!-- Recent Assigned Complaints -->
+      <div class="surface-card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <h3 class="h6 fw-bold mb-0">Recent Assigned Complaints</h3>
+            <p class="small text-secondary mb-0">Active queue ordered by SLA deadline and priority</p>
+          </div>
+          <a th:href="@{/employee/complaints}" class="small fw-semibold">View all &rarr;</a>
+        </div>
+        <div class="table-responsive" th:if="${!#lists.isEmpty(recentComplaints)}">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Reference ID</th><th>Complaint Title</th><th>Location</th><th>Priority</th><th>Status</th><th>Due Date</th><th class="text-end">Action</th></tr></thead>
+            <tbody>
+              <tr th:each="c : ${recentComplaints}">
+                <td class="fw-semibold tabular-nums" th:text="${c.complaintNumber}"></td>
+                <td class="fw-medium" th:text="${c.title}"></td>
+                <td class="small text-secondary" th:text="${c.building + (c.roomNumber != null ? ', ' + c.roomNumber : '')}"></td>
+                <td><span class="status-badge" th:classappend="${c.priority.badgeClass}" th:text="${c.priority.displayName}"></span></td>
+                <td><span class="status-badge" th:classappend="${c.status.badgeClass}" th:text="${c.status.displayName}"></span></td>
+                <td class="small tabular-nums" th:classappend="${c.overdue} ? 'text-danger fw-semibold'" th:text="${c.expectedResolutionDate != null ? #temporals.format(c.expectedResolutionDate, 'MMM dd, HH:mm') : '-'}"></td>
+                <td class="text-end"><a class="btn btn-sm btn-primary" th:href="@{/employee/complaints/{id}(id=${c.id})}">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-center py-5 text-secondary" th:if="${#lists.isEmpty(recentComplaints)}">No complaints are currently assigned to you.</div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

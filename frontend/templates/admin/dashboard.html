@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Admin Dashboard')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <!-- Stitch Institutional Overview Header -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Institutional Overview</h2>
+          <p class="text-secondary small mb-0">Real-time grievance throughput, SLA compliance, and departmental workload across campus.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a th:href="@{/admin/complaints}" class="btn btn-sm btn-outline-secondary fw-semibold">View All Cases</a>
+          <a th:href="@{/admin/reports}" class="btn btn-sm btn-primary fw-semibold">Institutional Reports</a>
+        </div>
+      </div>
+
+      <!-- 12 Stitch KPI Summary Cards with Sub-Captions -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Users</div><div class="stat-value" th:text="${summary.totalUsers}">0</div><div class="small text-secondary mt-1">Registered members</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Employees</div><div class="stat-value" th:text="${summary.totalEmployees}">0</div><div class="small text-secondary mt-1">Department staff</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Departments</div><div class="stat-value" th:text="${summary.totalDepartments}">0</div><div class="small text-secondary mt-1">All SLAs configured</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Total Complaints</div><div class="stat-value text-primary" th:text="${summary.totalComplaints}">0</div><div class="small text-secondary mt-1">All recorded cases</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Today</div><div class="stat-value text-primary" th:text="${summary.todaysComplaints}">0</div><div class="small text-secondary mt-1">Filed today</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label text-danger">Overdue</div><div class="stat-value text-danger" th:text="${summary.overdueComplaints}">0</div><div class="small text-danger mt-1">Needs escalation</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Submitted</div><div class="stat-value" th:text="${summary.submittedComplaints}">0</div><div class="small text-secondary mt-1">Pending triage</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">In Progress</div><div class="stat-value text-warning" th:text="${summary.inProgressComplaints}">0</div><div class="small text-secondary mt-1">Active fieldwork</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Resolved</div><div class="stat-value text-success" th:text="${summary.resolvedComplaints}">0</div><div class="small text-secondary mt-1" th:text="${summary.closedComplaints + ' closed'}">0 closed</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Resolution %</div><div class="stat-value"><span th:text="${summary.resolutionPercentage}">0</span>%</div><div class="small text-success mt-1">SLA closure rate</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Avg Time (hrs)</div><div class="stat-value" th:text="${summary.averageResolutionHours}">0</div><div class="small text-secondary mt-1">Mean turnaround</div></div></div>
+        <div class="col-6 col-md-4 col-xl-2"><div class="stat-card h-100"><div class="stat-label">Avg Rating</div><div class="stat-value" th:text="${summary.averageFeedbackRating + ' / 5'}">0 / 5</div><div class="small text-secondary mt-1">User satisfaction</div></div></div>
+      </div>
+
+      <!-- 4 Stitch Data Visualizations -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="surface-card p-4 h-100">
+            <h3 class="h6 fw-bold mb-1">Monthly Complaint Trend</h3>
+            <p class="small text-secondary mb-3">Filed grievance volume over the last 6 months</p>
+            <canvas id="adminTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface-card p-4 h-100">
+            <h3 class="h6 fw-bold mb-1">Department-wise Complaints</h3>
+            <p class="small text-secondary mb-3">Active and historical case volume by campus division</p>
+            <div class="small text-secondary py-4 text-center" th:if="${#lists.isEmpty(deptBreakdown)}">No department records yet.</div>
+            <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(deptBreakdown)}">
+              <div class="d-flex align-items-center gap-3 small" th:each="row : ${deptBreakdown}">
+                <div class="text-truncate fw-medium" style="width:170px;" th:text="${row[0]}">Dept</div>
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" th:style="'width:' + (${summary.totalComplaints > 0 ? (row[1] * 100 / summary.totalComplaints) : 0}) + '%'"></div>
+                </div>
+                <div class="fw-semibold tabular-nums text-end" style="width:36px;" th:text="${row[1]}">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface-card p-4 h-100">
+            <h3 class="h6 fw-bold mb-1">Status Distribution</h3>
+            <p class="small text-secondary mb-3">Lifecycle breakdown across <span th:text="${summary.totalComplaints}">0</span> total complaints</p>
+            <canvas id="adminStatusChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface-card p-4 h-100">
+            <h3 class="h6 fw-bold mb-1">Priority Breakdown</h3>
+            <p class="small text-secondary mb-3">Queue distribution by severity level</p>
+            <div class="small text-secondary py-4 text-center" th:if="${#lists.isEmpty(priorityBreakdown)}">No priority records yet.</div>
+            <div class="d-flex flex-column gap-3" th:if="${!#lists.isEmpty(priorityBreakdown)}">
+              <div class="d-flex align-items-center gap-3 small" th:each="row : ${priorityBreakdown}">
+                <div class="fw-semibold" style="width:90px;" th:text="${row[0]}">HIGH</div>
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill"
+                       th:style="'width:' + (${summary.totalComplaints > 0 ? (row[1] * 100 / summary.totalComplaints) : 0}) + '%;background:' + (${row[0].name() == 'URGENT' ? '#DC2626' : (row[0].name() == 'HIGH' ? '#D97706' : (row[0].name() == 'MEDIUM' ? '#2455E6' : '#667085'))})"></div>
+                </div>
+                <div class="fw-semibold tabular-nums text-end" style="width:40px;" th:text="${row[1]}">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="surface-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="h6 fw-bold mb-0">Recent Activity</h3>
+          <a th:href="@{/admin/complaints}" class="small fw-semibold">Manage all complaints &rarr;</a>
+        </div>
+        <div class="table-responsive" th:if="${!#lists.isEmpty(recentComplaints)}">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Reference</th><th>Title</th><th>User</th><th>Department</th><th>Priority</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+            <tbody>
+              <tr th:each="c : ${recentComplaints}">
+                <td class="fw-semibold tabular-nums" th:text="${c.complaintNumber}"></td>
+                <td th:text="${c.title}"></td>
+                <td th:text="${c.user.fullName}"></td>
+                <td th:text="${c.department.name}"></td>
+                <td><span class="status-badge" th:classappend="${c.priority.badgeClass}" th:text="${c.priority.displayName}"></span></td>
+                <td><span class="status-badge" th:classappend="${c.status.badgeClass}" th:text="${c.status.displayName}"></span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/admin/complaints/{id}(id=${c.id})}">Review</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-center py-4 text-secondary" th:if="${#lists.isEmpty(recentComplaints)}">No complaints submitted yet.</div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/charts.js}"></script>
+<script th:inline="javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    const trendData = /*[[${monthlyTrend}]]*/ [];
+    CampusCharts.drawLineChart('adminTrendChart', trendData.map(d => d.label), trendData.map(d => d.count));
+
+    const statusRows = /*[[${statusBreakdown}]]*/ [];
+    CampusCharts.drawDonutChart('adminStatusChart', statusRows.map(r => r[0]), statusRows.map(r => r[1]));
+  });
+</script>
+</body>
+</html>

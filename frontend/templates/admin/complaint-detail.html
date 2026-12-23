@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Complaint Review & Assignment')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Admin Complaint Review & Assignment')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <!-- Stitch Breadcrumb Header -->
+      <div class="small text-secondary mb-3 d-flex align-items-center gap-2 flex-wrap">
+        <a th:href="@{/admin/complaints}" class="text-secondary">&larr; Back to All Complaints</a>
+        <span>/</span>
+        <span class="fw-semibold text-primary tabular-nums" th:text="${complaint.complaintNumber}"></span>
+        <button type="button" class="btn btn-sm btn-light border py-0 px-2 copy-reference-btn" th:attr="data-copy-text=${complaint.complaintNumber}" title="Copy complaint reference" aria-label="Copy complaint reference">Copy ID</button>
+        <span class="status-badge badge-rejected" th:if="${complaint.overdue}">Overdue SLA</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="surface-card p-4 mb-4">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+              <span class="small text-secondary tabular-nums" th:text="${complaint.complaintNumber}"></span>
+              <span class="status-badge" th:classappend="${complaint.status.badgeClass}" th:text="${complaint.status.displayName}"></span>
+              <span class="status-badge" th:classappend="${complaint.priority.badgeClass}" th:text="${complaint.priority.displayName}"></span>
+            </div>
+            <h2 class="h4 fw-bold mb-3" th:text="${complaint.title}"></h2>
+            <div class="row g-3 pb-3 mb-3 border-bottom small">
+              <div class="col-md-6"><div class="text-secondary">Submitted By</div><div class="fw-semibold" th:text="${complaint.user.fullName + ' (' + complaint.user.email + ')'}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Submitted On</div><div class="fw-semibold" th:text="${#temporals.format(complaint.createdAt, 'MMM dd, yyyy • hh:mm a')}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Category &amp; Department</div><div class="fw-semibold" th:text="${complaint.category.name + ' • ' + complaint.department.name}"></div></div>
+              <div class="col-md-6"><div class="text-secondary">Location</div><div class="fw-semibold" th:text="${complaint.building + (complaint.roomNumber != null ? ', Room ' + complaint.roomNumber : '') + ' — ' + complaint.exactLocation}"></div></div>
+            </div>
+            <div class="small fw-semibold mb-1">Detailed Description</div>
+            <p class="small text-secondary mb-0" style="white-space:pre-wrap" th:text="${complaint.description}"></p>
+          </div>
+
+          <div class="surface-card p-4 mb-4" th:if="${!#lists.isEmpty(attachments)}">
+            <h3 class="h6 fw-bold mb-3">Submitted Evidence (<span th:text="${#lists.size(attachments)}">0</span>)</h3>
+            <div class="image-preview-grid">
+              <div class="image-preview-item" th:each="att : ${attachments}">
+                <img th:src="@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     th:attr="data-full-image=@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     data-bs-toggle="modal" data-bs-target="#imageViewerModal" th:alt="${att.originalFilename}">
+              </div>
+            </div>
+          </div>
+
+          <!-- Comments (Public + Internal) -->
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-3">Comments &amp; Internal Notes</h3>
+            <div class="small text-secondary mb-3" th:if="${#lists.isEmpty(comments)}">No comments or internal notes yet.</div>
+            <div class="mb-2 p-3 bg-light rounded border small" th:each="cm : ${comments}">
+              <div class="d-flex justify-content-between">
+                <span><strong th:text="${cm.author.fullName}"></strong> <span class="badge text-bg-warning ms-1" th:if="${cm.internalNote}">Internal Note</span></span>
+                <span class="text-secondary" th:text="${#temporals.format(cm.createdAt, 'dd MMM, HH:mm')}"></span>
+              </div>
+              <div class="mt-1" th:text="${cm.commentText}"></div>
+            </div>
+            <form th:action="@{/admin/complaints/{id}/comment(id=${complaint.id})}" method="post" class="mt-3">
+              <div class="d-flex gap-2 mb-2">
+                <input name="commentText" class="form-control form-control-sm" required placeholder="Add remark or internal administrative note...">
+                <button class="btn btn-sm btn-primary">Post</button>
+              </div>
+              <div class="form-check">
+                <input id="internalNoteCheck" class="form-check-input" type="checkbox" name="internalNote" value="true">
+                <label class="form-check-label small" for="internalNoteCheck">Internal administrative note (hidden from user)</label>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Stitch Right Action & History Column -->
+        <div class="col-lg-4">
+          <div class="surface-card p-4 mb-4" th:if="${complaint.status.name() != 'CLOSED' and complaint.status.name() != 'REJECTED'}">
+            <h3 class="h6 fw-bold mb-1">Assign / Reassign Case</h3>
+            <p class="small text-secondary mb-3">Route to department staff with active workload visibility</p>
+            <form th:action="@{/admin/complaints/{id}/assign(id=${complaint.id})}" th:object="${assignmentRequest}" method="post">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Department</label>
+                <select id="assignDepartmentSelect" class="form-select form-select-sm" th:field="*{departmentId}" required>
+                  <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Assign Employee</label>
+                <select id="assignEmployeeSelect" class="form-select form-select-sm" th:field="*{employeeId}" required>
+                  <option value="">Select employee</option>
+                  <option th:each="e : ${deptEmployees}" th:value="${e.id}"
+                          th:text="${e.fullName + ' — ' + workloads.get(e.id) + ' active cases'}"></option>
+                </select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Priority</label>
+                  <select class="form-select form-select-sm" th:field="*{priority}">
+                    <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.displayName}"></option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold">Deadline</label>
+                  <input type="datetime-local" class="form-control form-control-sm" th:field="*{expectedResolutionDate}">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Assignment Remarks</label>
+                <textarea class="form-control form-control-sm" rows="2" th:field="*{remarks}" placeholder="Instructions..."></textarea>
+              </div>
+              <button class="btn btn-primary btn-sm w-100 fw-semibold">Save Assignment</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4 mb-4">
+            <h3 class="h6 fw-bold mb-1">Administrative Actions</h3>
+            <p class="small text-secondary mb-3">Override lifecycle state or close with audit reason</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <form th:if="${complaint.status.name() == 'SUBMITTED'}" th:action="@{/admin/complaints/{id}/review(id=${complaint.id})}" method="post">
+                <button class="btn btn-outline-secondary btn-sm">Under Review</button>
+              </form>
+              <form th:if="${complaint.status.name() == 'RESOLVED'}" th:action="@{/admin/complaints/{id}/close(id=${complaint.id})}" method="post" data-confirm="Close this resolved complaint?">
+                <button class="btn btn-success btn-sm">Close Case</button>
+              </form>
+            </div>
+            <form th:if="${complaint.status.name() == 'SUBMITTED' or complaint.status.name() == 'UNDER_REVIEW' or complaint.status.name() == 'ASSIGNED' or complaint.status.name() == 'REOPENED'}"
+                  th:action="@{/admin/complaints/{id}/reject(id=${complaint.id})}" method="post" data-confirm="Reject this complaint permanently?">
+              <input name="reason" class="form-control form-control-sm mb-2" minlength="5" required placeholder="Mandatory rejection reason...">
+              <button class="btn btn-outline-danger btn-sm w-100">Reject Case</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4 mb-4">
+            <h3 class="h6 fw-bold mb-3">Status History</h3>
+            <ul class="timeline">
+              <li class="timeline-item" th:each="h : ${historyList}">
+                <span class="timeline-dot"></span>
+                <div class="small fw-semibold" th:text="${h.newStatus.displayName}"></div>
+                <div class="text-secondary" style="font-size:12px" th:text="${#temporals.format(h.createdAt, 'dd MMM yyyy, hh:mm a')}"></div>
+                <div class="small text-secondary mt-1" th:text="${h.remarks}"></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="surface-card p-4" th:if="${!#lists.isEmpty(assignments)}">
+            <h3 class="h6 fw-bold mb-3">Assignment History</h3>
+            <div class="small py-2 border-bottom" th:each="a : ${assignments}">
+              <div class="fw-semibold" th:text="${a.employee.fullName + ' (' + a.department.name + ')'}"></div>
+              <div class="text-secondary" th:text="${#temporals.format(a.assignedAt, 'dd MMM yyyy HH:mm')}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: imageModal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

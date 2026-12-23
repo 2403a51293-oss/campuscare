@@ -1,0 +1,20 @@
+Module,Test Case,Verification Method,Status,Evidence
+Public,Landing Page & Live MySQL Stats,Playwright + HTTP 200,PASSED,1078ms load; 0 overflow
+Auth,Student Registration & Duplicate Prevention,Playwright + JUnit,PASSED,qa.stu.262918@college.edu; duplicate rejected
+Auth,Password Mismatch & Validation,Playwright + MockMvc,PASSED,Rejected on /register
+Auth,Invalid Login & 5-Attempt Lockout,MockMvc (ExpandedWorkflowAndSecurityTest),PASSED,6th attempt redirects to /login?error=locked
+Auth,Disabled Account Login Rejection,MockMvc (ExpandedWorkflowAndSecurityTest),PASSED,Redirects to /login?error=disabled
+Auth,Admin-Assisted Password Recovery Token,Playwright + JUnit,PASSED,8-digit token 79873460; reuse rejected
+Student,Dashboard & Multi-Image Complaint Submit,Playwright,PASSED,2 PNGs previewed & persisted (id=22)
+Student,Image Removal Before Submit,Playwright,PASSED,Preview count decremented 2 -> 1
+Student,Search Track Confirm Close & Feedback,Playwright + JUnit,PASSED,5-star feedback + Closed status
+Student,Profile Update Avatar Upload & Password Change,Playwright,PASSED,Re-login with new password succeeded
+Admin,Dashboard & All Management Pages (10 routes),Playwright,PASSED,558-633ms load; 0 console errors
+Admin,Internal Note Hidden From Student,Playwright,PASSED,INTERNAL_ONLY_NOTE not visible to student
+Admin,Assign Reassign & Reject With Reason,Playwright + JUnit,PASSED,id=23 rejected; history preserved
+Admin,CSV Export & Print Layout,Playwright + JUnit,PASSED,HTTP 200 CSV with Complaint Number header
+Employee,Accept Start Progress & Resolve With Proof,Playwright + JUnit,PASSED,Proof PNG uploaded & complaint resolved
+Employee,Performance Scorecard & Canvas Chart,Playwright + JUnit,PASSED,Zero & multi-case SLA metrics verified
+Scheduler,Overdue Detection & Escalation,JUnit (ExpandedWorkflowAndSecurityTest),PASSED,Past-deadline complaint marked overdue=true
+Security,Cross-Role & File Traversal Protection,MockMvc + FileAndCsvSecurityTest,PASSED,All 20/20 Maven tests passing
+Responsive,7 Viewports (1920px down to 360px),Playwright,PASSED,0 horizontal overflow issues

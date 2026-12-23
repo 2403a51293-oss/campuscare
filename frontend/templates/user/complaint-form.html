@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Submit Complaint')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Submit Complaint')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+      <div class="mx-auto" style="max-width: 880px;">
+        <div class="mb-4">
+          <h2 class="h4 fw-bold mb-1">File a New University Grievance</h2>
+          <p class="text-secondary small mb-0">Provide clear location and incident details so the responsible department can triage your case within its published SLA.</p>
+        </div>
+
+        <form th:action="@{/user/complaints}" th:object="${complaintRequest}" method="post" enctype="multipart/form-data" data-loading="Submitting complaint...">
+          <input type="hidden" th:field="*{submissionToken}">
+
+          <!-- Section 1: Grievance Classification -->
+          <div class="surface-card p-4 mb-3">
+            <div class="section-card-header">
+              <h3 class="h6 fw-bold mb-0">1. Grievance Classification</h3>
+              <p class="small text-secondary mb-0">Categorize your issue for automatic department routing.</p>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label small fw-semibold" for="title">Complaint Title *</label>
+                <input id="title" class="form-control" th:field="*{title}" maxlength="180" required placeholder="e.g., Hostel Wing B HVAC condensation leak in 4th floor corridor">
+                <div class="text-danger small" th:errors="*{title}"></div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="categoryId">Category *</label>
+                <select id="categoryId" class="form-select" th:field="*{categoryId}" required>
+                  <option value="">Select category</option>
+                  <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{categoryId}"></div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="departmentId">Target Department *</label>
+                <select id="departmentId" class="form-select" th:field="*{departmentId}" required>
+                  <option value="">Select department</option>
+                  <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{departmentId}"></div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="priority">Priority *</label>
+                <select id="priority" class="form-select" th:field="*{priority}" required>
+                  <option th:each="p : ${priorities}" th:value="${p}" th:text="${p.displayName}"></option>
+                </select>
+                <div class="text-danger small" th:errors="*{priority}"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Campus Location -->
+          <div class="surface-card p-4 mb-3">
+            <div class="section-card-header">
+              <h3 class="h6 fw-bold mb-0">2. Campus Location</h3>
+              <p class="small text-secondary mb-0">Specify where the issue occurred for faster on-site inspection.</p>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="building">Building / Block *</label>
+                <input id="building" class="form-control" th:field="*{building}" maxlength="100" required placeholder="e.g., Block B">
+                <div class="text-danger small" th:errors="*{building}"></div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="roomNumber">Room Number</label>
+                <input id="roomNumber" class="form-control" th:field="*{roomNumber}" maxlength="50" placeholder="e.g., B-204">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="exactLocation">Exact Location *</label>
+                <input id="exactLocation" class="form-control" th:field="*{exactLocation}" maxlength="255" required placeholder="e.g., 4th Floor North Corridor">
+                <div class="text-danger small" th:errors="*{exactLocation}"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Detailed Description & Evidence -->
+          <div class="surface-card p-4 mb-4">
+            <div class="section-card-header">
+              <h3 class="h6 fw-bold mb-0">3. Detailed Description &amp; Evidence</h3>
+              <p class="small text-secondary mb-0">Describe what happened, when it started, and attach supporting photos.</p>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label class="form-label small fw-semibold" for="description">Detailed Description *</label>
+                <span class="small text-secondary tabular-nums" id="descCounter">0 / 5000</span>
+              </div>
+              <textarea id="description" class="form-control" th:field="*{description}" rows="5" minlength="20" maxlength="5000" data-char-counter="descCounter" required placeholder="Include dates, affected systems or rooms, and any relevant context (min 20 characters)..."></textarea>
+              <div class="text-danger small" th:errors="*{description}"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" for="complaintImagesInput">Attach Images (Optional, Max 5, JPEG/PNG, 5 MB each)</label>
+              <div id="uploadDropzone" class="upload-dropzone">
+                <div class="small fw-semibold text-dark">Drag &amp; drop images here, or click to browse</div>
+                <div class="text-secondary" style="font-size:12px">JPEG or PNG only &middot; Up to 5 files &middot; Max 5 MB each</div>
+                <input id="complaintImagesInput" class="d-none" type="file" name="images" accept="image/jpeg,image/png" multiple>
+              </div>
+              <div id="imagePreviewContainer" class="image-preview-grid mt-3"></div>
+            </div>
+            <div class="form-check mb-4">
+              <input id="confirmed" class="form-check-input" type="checkbox" th:field="*{confirmed}" required>
+              <label class="form-check-label small" for="confirmed">I confirm that the information provided is accurate and genuine.</label>
+              <div class="text-danger small" th:errors="*{confirmed}"></div>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary px-4 fw-semibold">Submit Complaint</button>
+              <a th:href="@{/user/dashboard}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

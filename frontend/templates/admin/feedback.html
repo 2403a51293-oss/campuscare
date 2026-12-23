@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Feedback Management')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Feedback & Ratings')}"></header>
+    <main class="app-content">
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="stat-card"><div class="stat-label">Overall Average Rating</div><div class="stat-value text-primary" th:text="${averageRating + ' / 5'}">0 / 5</div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-label">Total Feedback Entries</div><div class="stat-value" th:text="${feedbackPage.totalElements}">0</div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div class="stat-label">Low-Rated (<= 2 Stars)</div><div class="stat-value text-danger" th:text="${#lists.size(lowRated)}">0</div></div></div>
+      </div>
+
+      <div class="surface-card mb-4">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Complaint</th><th>User</th><th>Department</th><th>Staff</th><th>Rating</th><th>Comments</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr th:each="f : ${feedbackPage.content}">
+                <td><a th:href="@{/admin/complaints/{id}(id=${f.complaint.id})}" class="fw-semibold" th:text="${f.complaint.complaintNumber}"></a></td>
+                <td th:text="${f.user.fullName}"></td>
+                <td th:text="${f.complaint.department.name}"></td>
+                <td th:text="${f.complaint.assignedEmployee != null ? f.complaint.assignedEmployee.fullName : '-'}"></td>
+                <td><span class="badge text-bg-primary" th:text="${f.rating + ' / 5'}"></span></td>
+                <td class="small" th:text="${f.comments}"></td>
+                <td th:text="${#temporals.format(f.createdAt, 'dd MMM yyyy')}"></td>
+              </tr>
+              <tr th:if="${feedbackPage.empty}"><td colspan="7" class="text-center py-5 text-secondary">No feedback submitted yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <nav th:replace="~{fragments/layout :: pagination(${feedbackPage}, '/admin/feedback')}"></nav>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

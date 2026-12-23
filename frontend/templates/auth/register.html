@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<div class="auth-split">
+  <aside class="auth-brand-panel d-none d-lg-flex">
+    <div class="d-flex align-items-center justify-content-between">
+      <a th:href="@{/}" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2455E6"/>
+          <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong class="fs-5 fw-bold">CampusCare</strong>
+      </a>
+      <a th:href="@{/}" class="small text-decoration-none" style="color: #CBD5E1;">Back to Home</a>
+    </div>
+
+    <div class="my-auto py-4" style="max-width: 480px;">
+      <h2 class="auth-brand-title mb-3">Verify your College ID to activate grievance access.</h2>
+      <p class="mb-4" style="color: #94A3B8; font-size: 0.95rem; line-height: 1.6;">Registration links your institutional identity to your academic department so complaints reach the right committee without manual delays.</p>
+      <div class="auth-callout">
+        <div class="small fw-semibold text-uppercase mb-1" style="letter-spacing: 0.06em; font-size: 0.7rem; color: #94A3B8;">Verification Standard</div>
+        <p class="mb-0 small" style="color: #E2E8F0; line-height: 1.5;">Your College ID and academic department are used solely to validate eligibility and route department-specific academic tickets.</p>
+      </div>
+    </div>
+
+    <div class="pt-3 border-top d-flex align-items-center justify-content-between small" style="border-color: rgba(255,255,255,0.12) !important; color: #94A3B8;">
+      <span>Public registration creates User accounts only</span>
+      <span>24/7 Portal Access</span>
+    </div>
+  </aside>
+
+  <main class="auth-form-panel">
+    <div class="d-flex d-lg-none align-items-center justify-content-between w-100 mb-4" style="max-width: 500px;">
+      <a th:href="@{/}" class="d-inline-flex align-items-center gap-2 text-dark text-decoration-none fw-bold">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2455E6"/>
+          <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CampusCare</span>
+      </a>
+      <a th:href="@{/}" class="small text-secondary text-decoration-none">Back to Home</a>
+    </div>
+
+    <div class="auth-card" style="max-width: 500px;">
+      <h1 class="h4 fw-bold mb-1" style="letter-spacing: -0.015em;">Create your CampusCare account</h1>
+      <p class="text-secondary small mb-4">Complete your institutional profile to submit and track complaints.</p>
+
+      <div th:if="${error}" class="alert alert-danger small" th:text="${error}"></div>
+
+      <form th:action="@{/register}" th:object="${registrationRequest}" method="post" data-loading="Creating account...">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold" for="fullName">Full Name</label>
+            <input id="fullName" class="form-control" th:field="*{fullName}" placeholder="Enter your full name" required maxlength="120">
+            <div class="text-danger small" th:errors="*{fullName}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold" for="collegeId">College ID</label>
+            <input id="collegeId" class="form-control" th:field="*{collegeId}" placeholder="STU-2026-0842" required maxlength="50">
+            <div class="text-danger small" th:errors="*{collegeId}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold" for="email">University Email</label>
+            <input id="email" type="email" class="form-control" th:field="*{email}" placeholder="name@university.edu" required maxlength="190">
+            <div class="text-danger small" th:errors="*{email}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold" for="mobileNumber">Mobile Number</label>
+            <input id="mobileNumber" class="form-control" th:field="*{mobileNumber}" placeholder="+91 98765 43210" required maxlength="20">
+            <div class="text-danger small" th:errors="*{mobileNumber}"></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold" for="academicDepartmentId">Academic Department</label>
+            <select id="academicDepartmentId" class="form-select" th:field="*{academicDepartmentId}" required>
+              <option value="">Select your department</option>
+              <option th:each="dept : ${academicDepartments}" th:value="${dept.id}" th:text="${dept.name + ' (' + dept.code + ')'}"></option>
+            </select>
+            <div class="text-danger small" th:errors="*{academicDepartmentId}"></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold" for="regPassword">Password</label>
+            <div class="input-group-auth">
+              <input id="regPassword" type="password" class="form-control" th:field="*{password}" placeholder="Minimum 8 characters" minlength="8" maxlength="72"
+                     data-password-strength="pwdStrengthBar" data-password-strength-label="pwdStrengthLbl" required>
+              <button class="auth-eye-btn" type="button" data-toggle-password="regPassword" data-toggle-icon aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="strength-meter"><div id="pwdStrengthBar" class="strength-meter-fill"></div></div>
+            <div id="pwdStrengthLbl" class="small text-secondary mt-1" style="font-size:11px">Use 8+ chars with uppercase, number, and symbol</div>
+            <div class="text-danger small" th:errors="*{password}"></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold" for="regConfirmPassword">Confirm Password</label>
+            <div class="input-group-auth">
+              <input id="regConfirmPassword" type="password" class="form-control" th:field="*{confirmPassword}" placeholder="Re-enter your password" minlength="8" maxlength="72" required>
+              <button class="auth-eye-btn" type="button" data-toggle-password="regConfirmPassword" data-toggle-icon aria-label="Show confirm password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="text-danger small" th:errors="*{confirmPassword}"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 btn-auth-submit mt-4">Create Account</button>
+      </form>
+
+      <div class="text-center mt-4 pt-3 border-top small text-secondary">
+        Already registered? <a th:href="@{/login}" class="fw-semibold text-decoration-none">Sign In</a>
+      </div>
+    </div>
+  </main>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

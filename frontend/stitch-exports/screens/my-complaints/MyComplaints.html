@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Complaints &amp; Tracking — CampusCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Collapsible Deep Navy Left Sidebar -->
+    <aside id="portal-sidebar" class="hidden lg:flex w-64 bg-deep-navy text-on-deep-navy border-r border-deep-navy-muted flex-col justify-between shrink-0">
+      <div class="flex flex-col gap-lg p-md">
+        <div class="flex items-center justify-between gap-sm px-xs pt-xs">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2455E6"/>
+              <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-sidebar-label class="font-headline text-title-lg text-on-deep-navy truncate">CampusCare</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-deep-navy-subtle hover:text-on-deep-navy hover:bg-deep-navy-muted transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M9 3v18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Portal Navigation" class="flex flex-col gap-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"/>
+              <rect width="7" height="5" x="14" y="3" rx="1"/>
+              <rect width="7" height="9" x="14" y="12" rx="1"/>
+              <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Dashboard</span>
+          </a>
+
+          <a href="../submit-complaint/SubmitComplaint.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Submit Complaint</span>
+          </a>
+
+          <a href="../my-complaints/MyComplaints.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" x2="16" y1="13" y2="13"/>
+              <line x1="8" x2="16" y1="17" y2="17"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">My Complaints</span>
+          </a>
+
+          <a href="../complaint-details/ComplaintDetails.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Track Case</span>
+          </a>
+
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Profile &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-deep-navy-muted flex flex-col gap-sm">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="../../images/student_avatar.jpg" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover border border-deep-navy-muted shrink-0">
+          <div data-sidebar-label class="min-w-0">
+            <p class="font-label text-label-md text-on-deep-navy truncate">Aarav Sharma</p>
+            <p class="font-body text-label-sm text-deep-navy-subtle tabular-nums truncate">STU-2026-0842</p>
+          </div>
+        </div>
+        <a href="../login-page/LoginPage.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+          </svg>
+          <span data-sidebar-label>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky White Topbar -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-border h-16 px-md lg:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-primary-text hover:bg-surface-subtle">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="17" y2="17"/>
+            </svg>
+          </button>
+          <h1 class="font-headline text-title-lg text-primary-text truncate">My Complaints &amp; Tracking</h1>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="relative">
+            <button id="notif-btn" type="button" aria-label="Notifications (3 unread)" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border bg-surface text-secondary-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
+            </button>
+            <div id="notif-menu" class="hidden absolute right-0 mt-sm w-80 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border flex items-center justify-between">
+                <span class="font-label text-label-lg text-primary-text">Notifications</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">3 Unread</span>
+              </div>
+              <div class="divide-y divide-border">
+                <a href="../complaint-details/ComplaintDetails.html" class="block px-md py-sm hover:bg-surface-subtle">
+                  <p class="font-label text-label-md text-primary-text">OCMS-2026-004819 marked Resolved</p>
+                  <p class="font-body text-body-sm text-secondary-text">Please verify repair &amp; rate support • 18m ago</p>
+                </a>
+                <a href="../complaint-details/ComplaintDetails.html" class="block px-md py-sm hover:bg-surface-subtle">
+                  <p class="font-label text-label-md text-primary-text">Officer comment on OCMS-2026-004762</p>
+                  <p class="font-body text-body-sm text-secondary-text">Network team scheduled AP replacement • 2h ago</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs min-h-10 rounded border border-border bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <img src="../../images/student_avatar.jpg" alt="Aarav Sharma" class="w-7 h-7 rounded-full object-cover">
+              <span class="hidden sm:inline font-label text-label-md text-primary-text">Aarav Sharma</span>
+              <svg class="w-4 h-4 text-secondary-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-sm w-56 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-primary-text">Aarav Sharma</p>
+                <p class="font-body text-label-sm text-secondary-text truncate">a.sharma@university.edu</p>
+              </div>
+              <div class="py-xs">
+                <a href="../user-profile/UserProfile.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">Profile &amp; Password</a>
+                <a href="../my-complaints/MyComplaints.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">My Complaints</a>
+              </div>
+              <div class="border-t border-border py-xs">
+                <a href="../login-page/LoginPage.html" class="block px-md py-sm font-label text-label-md text-danger hover:bg-danger-container">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Table Area -->
+      <main class="flex-1 p-md lg:p-xl max-w-7xl w-full mx-auto flex flex-col gap-lg">
+
+        <!-- Search & Status Filter Bar -->
+        <section class="bg-surface border border-border rounded-lg p-md shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-md">
+          <div class="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+            <div class="relative flex-1 max-w-md">
+              <span aria-hidden="true" class="absolute left-3 top-1/2 -translate-y-1/2 text-secondary-text pointer-events-none">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+              </span>
+              <label for="search-complaints" class="sr-only">Search by Reference ID or Title</label>
+              <input
+                id="search-complaints"
+                type="search"
+                placeholder="Search by Reference (OCMS-...) or Title"
+                class="w-full pl-10 pr-md py-sm min-h-11 bg-background text-primary-text placeholder:text-secondary-text font-body text-body-sm border border-border rounded focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+              >
+            </div>
+
+            <label for="status-filter" class="sr-only">Filter by Status</label>
+            <select id="status-filter" class="px-md py-sm min-h-11 bg-background text-primary-text font-body text-body-sm border border-border rounded focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <a href="../submit-complaint/SubmitComplaint.html" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-11 bg-primary text-on-primary font-label text-label-lg rounded border border-primary hover:bg-primary-hover transition-colors duration-state-change whitespace-nowrap">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Submit Complaint</span>
+          </a>
+        </section>
+
+        <!-- Data Table -->
+        <section class="bg-surface border border-border rounded-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-background border-b border-border font-label text-label-sm text-secondary-text">
+                  <th class="px-lg py-sm font-medium whitespace-nowrap">Reference</th>
+                  <th class="px-md py-sm font-medium">Title</th>
+                  <th class="px-md py-sm font-medium whitespace-nowrap">Category</th>
+                  <th class="px-md py-sm font-medium whitespace-nowrap">Department</th>
+                  <th class="px-md py-sm font-medium whitespace-nowrap">Priority</th>
+                  <th class="px-md py-sm font-medium whitespace-nowrap">Status</th>
+                  <th class="px-md py-sm font-medium whitespace-nowrap">Submitted</th>
+                  <th class="px-lg py-sm font-medium text-right whitespace-nowrap">Details</th>
+                </tr>
+              </thead>
+              <tbody id="complaints-tbody" class="divide-y divide-border font-body text-body-sm">
+                <tr data-status="Resolved" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004819</td>
+                  <td class="px-md py-md font-medium text-primary-text">Hostel Wing B HVAC Condensation Leak</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Hostel &amp; Dining</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Residential Life</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">High</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Resolved</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Dec 18, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="In Progress" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004762</td>
+                  <td class="px-md py-md font-medium text-primary-text">CS Lab 3 Wi-Fi Access Point Dropouts</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">IT &amp; Network</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">University IT</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">High</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Dec 15, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="Assigned" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004690</td>
+                  <td class="px-md py-md font-medium text-primary-text">CS304 Midterm Grade Re-evaluation</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Academic &amp; Grading</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Academic Registrar</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Medium</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Assigned</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Dec 11, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="Submitted" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004511</td>
+                  <td class="px-md py-md font-medium text-primary-text">North Walkway Streetlight Outage</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Facilities &amp; Safety</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Campus Safety</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Urgent</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Submitted</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Dec 06, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="Closed" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004388</td>
+                  <td class="px-md py-md font-medium text-primary-text">Merit Scholarship Stipend Delay</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Financial Aid</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Student Bursar</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Medium</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-background text-secondary-text border border-border font-label text-label-sm">Closed</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Nov 24, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="In Progress" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004210</td>
+                  <td class="px-md py-md font-medium text-primary-text">Central Library Quiet Zone AC Noise</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Facilities &amp; Safety</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Campus Facilities</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-background text-secondary-text border border-border font-label text-label-sm">Low</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Nov 19, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+
+                <tr data-status="Rejected" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-md text-primary tabular-nums whitespace-nowrap">OCMS-2026-004105</td>
+                  <td class="px-md py-md font-medium text-primary-text">Duplicate Parking Permit Refund Request</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Financial Aid</td>
+                  <td class="px-md py-md text-secondary-text whitespace-nowrap">Student Bursar</td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-background text-secondary-text border border-border font-label text-label-sm">Low</span></td>
+                  <td class="px-md py-md whitespace-nowrap"><span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Rejected</span></td>
+                  <td class="px-md py-md text-secondary-text tabular-nums whitespace-nowrap">Nov 08, 2026</td>
+                  <td class="px-lg py-md text-right whitespace-nowrap"><a href="../complaint-details/ComplaintDetails.html" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-surface text-primary-text font-label text-label-md hover:bg-surface-subtle">Details</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <footer class="px-lg py-md border-t border-border bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <p class="font-body text-body-sm text-secondary-text tabular-nums">Showing 1–7 of 12 complaints</p>
+            <div class="flex items-center gap-xs">
+              <button type="button" disabled class="px-md py-xs min-h-9 rounded border border-border bg-surface text-secondary-text font-label text-label-md opacity-50 cursor-not-allowed">Previous</button>
+              <button type="button" aria-current="page" class="px-sm py-xs min-h-9 min-w-9 rounded border border-primary bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-sm py-xs min-h-9 min-w-9 rounded border border-border bg-surface text-primary-text hover:bg-surface-subtle font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="px-md py-xs min-h-9 rounded border border-border bg-surface text-primary-text hover:bg-surface-subtle font-label text-label-md">Next</button>
+            </div>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('portal-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+        });
+      }
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      function setupDropdown(btnId, menuId) {
+        var btn = document.getElementById(btnId);
+        var menu = document.getElementById(menuId);
+        if (!btn || !menu) return;
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = menu.classList.contains('hidden');
+          document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+          menu.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+      setupDropdown('notif-btn', 'notif-menu');
+      setupDropdown('profile-btn', 'profile-menu');
+      document.addEventListener('click', function () {
+        document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+      });
+
+      var search = document.getElementById('search-complaints');
+      var statusFilter = document.getElementById('status-filter');
+      var tbody = document.getElementById('complaints-tbody');
+      function filterRows() {
+        if (!tbody) return;
+        var q = (search ? search.value : '').trim().toLowerCase();
+        var st = statusFilter ? statusFilter.value : 'all';
+        tbody.querySelectorAll('tr').forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var rowStatus = row.getAttribute('data-status');
+          var matchText = !q || text.indexOf(q) !== -1;
+          var matchStatus = st === 'all' || rowStatus === st;
+          row.classList.toggle('hidden', !(matchText && matchStatus));
+        });
+      }
+      if (search) search.addEventListener('input', filterRows);
+      if (statusFilter) statusFilter.addEventListener('change', filterRows);
+    })();
+  </script>
+</body>
+</html>

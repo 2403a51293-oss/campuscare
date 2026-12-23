@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Track Complaint')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Track Complaint')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+      <div class="surface-card p-4 p-md-5 mx-auto" style="max-width: 600px;">
+        <h2 class="h4 fw-bold mb-1">Track Your Complaint</h2>
+        <p class="text-secondary small mb-4">Enter your unique complaint reference number to view live progress and timeline.</p>
+        <form th:action="@{/user/track}" method="get">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="complaintNumber">Complaint Reference Number</label>
+            <input id="complaintNumber" name="complaintNumber" class="form-control" th:value="${complaintNumber}" required placeholder="e.g., OCMS-2026-000001">
+          </div>
+          <button type="submit" class="btn btn-primary">Track Status</button>
+        </form>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

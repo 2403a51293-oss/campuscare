@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Complaint Details & Timeline')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Complaint Details & Timeline')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <!-- Stitch Breadcrumb & Header Bar -->
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        <div>
+          <div class="small text-secondary mb-1 d-flex align-items-center gap-2 flex-wrap">
+            <a th:href="@{/user/complaints}" class="text-secondary no-print">&larr; Back to My Complaints</a>
+            <span>/</span>
+            <span class="fw-semibold text-primary tabular-nums" th:text="${complaint.complaintNumber}">OCMS-2026-000001</span>
+            <button type="button" class="btn btn-sm btn-light border py-0 px-2 copy-reference-btn no-print" th:attr="data-copy-text=${complaint.complaintNumber}" title="Copy complaint reference" aria-label="Copy complaint reference">Copy ID</button>
+            <span class="status-badge" th:classappend="${complaint.status.badgeClass}" th:text="${complaint.status.displayName}"></span>
+            <span class="status-badge" th:classappend="${complaint.priority.badgeClass}" th:text="${complaint.priority.displayName}"></span>
+          </div>
+          <h2 class="h4 fw-bold mb-0" th:text="${complaint.title}">Title</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary no-print" onclick="window.print()">Print Receipt</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="surface-card p-4 mb-4">
+            <div class="row g-3 pb-3 mb-3 border-bottom small">
+              <div class="col-6 col-md-3"><div class="text-secondary">Category</div><div class="fw-semibold text-dark" th:text="${complaint.category.name}">-</div></div>
+              <div class="col-6 col-md-3"><div class="text-secondary">Department</div><div class="fw-semibold text-dark" th:text="${complaint.department.name}">-</div></div>
+              <div class="col-6 col-md-3"><div class="text-secondary">Location</div><div class="fw-semibold text-dark" th:text="${complaint.building + (complaint.roomNumber != null ? ', ' + complaint.roomNumber : '')}">-</div></div>
+              <div class="col-6 col-md-3"><div class="text-secondary">SLA Target</div><div class="fw-semibold text-dark tabular-nums" th:text="${complaint.expectedResolutionDate != null ? #temporals.format(complaint.expectedResolutionDate, 'dd MMM, HH:mm') : '-'}">-</div></div>
+            </div>
+            <h3 class="h6 fw-bold mb-2">Incident Description</h3>
+            <p class="small text-secondary mb-2" style="white-space:pre-wrap" th:text="${complaint.description}"></p>
+            <div class="small text-secondary"><strong>Exact Location:</strong> <span th:text="${complaint.exactLocation}"></span> &middot; <strong>Assigned Staff:</strong> <span th:text="${complaint.assignedEmployee != null ? complaint.assignedEmployee.fullName : 'Pending assignment'}"></span></div>
+            <div class="mt-3 p-3 rounded border small" style="background:#F0FDF4;border-color:#BBF7D0 !important;" th:if="${complaint.resolutionRemarks != null}">
+              <strong class="text-success">Resolution Remarks:</strong> <span th:text="${complaint.resolutionRemarks}"></span>
+            </div>
+            <div class="mt-3 p-3 rounded border small" style="background:#FEF2F2;border-color:#FECACA !important;" th:if="${complaint.rejectionReason != null}">
+              <strong class="text-danger">Rejection Reason:</strong> <span th:text="${complaint.rejectionReason}"></span>
+            </div>
+          </div>
+
+          <!-- Attachments Gallery -->
+          <div class="surface-card p-4 mb-4" th:if="${!#lists.isEmpty(attachments)}">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h6 fw-bold mb-0">Attachments (<span th:text="${#lists.size(attachments)}">0</span>)</h3>
+              <span class="small text-secondary" th:text="${'Submitted ' + #temporals.format(complaint.createdAt, 'MMM dd, yyyy')}"></span>
+            </div>
+            <div class="image-preview-grid">
+              <div class="image-preview-item" th:each="att : ${attachments}">
+                <img th:src="@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     th:attr="data-full-image=@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id})}"
+                     data-bs-toggle="modal" data-bs-target="#imageViewerModal" th:alt="${att.originalFilename}">
+                <div class="p-2 bg-white d-flex justify-content-between align-items-center" style="font-size:11px">
+                  <span class="text-truncate fw-medium" th:text="${att.attachmentType.name() == 'RESOLUTION_PROOF' ? 'Proof' : 'Evidence'}"></span>
+                  <a th:href="@{/complaints/{cid}/attachments/{aid}(cid=${complaint.id},aid=${att.id},download=true)}">Save</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resolution Verification / Reopen -->
+          <div class="surface-card p-4 mb-4 no-print" th:if="${complaint.status.name() == 'RESOLVED'}">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="status-badge badge-resolved">Action Required</span>
+              <h3 class="h6 fw-bold mb-0">Verify Resolution &amp; Close</h3>
+            </div>
+            <p class="small text-secondary mb-3">Please confirm if your issue has been resolved satisfactorily, or reopen the complaint if it remains unresolved.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <form th:action="@{/user/complaints/{id}/confirm(id=${complaint.id})}" method="post">
+                <button class="btn btn-success btn-sm fw-semibold">Confirm Resolution &amp; Close</button>
+              </form>
+              <button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#reopenBox">Reopen Complaint</button>
+            </div>
+            <div class="collapse" id="reopenBox">
+              <form th:action="@{/user/complaints/{id}/reopen(id=${complaint.id})}" method="post" class="border-top pt-3" data-confirm="Reopen this resolved complaint?">
+                <label class="form-label small fw-semibold">Reason for reopening (min 10 chars)</label>
+                <textarea name="reason" class="form-control form-control-sm mb-2" rows="2" minlength="10" required></textarea>
+                <button class="btn btn-danger btn-sm">Submit Reopen Request</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div class="surface-card p-4 mb-4 no-print" th:if="${(complaint.status.name() == 'RESOLVED' or complaint.status.name() == 'CLOSED') and feedbackOpt == null}">
+            <h3 class="h6 fw-bold mb-3">Rate Service &amp; Submit Feedback</h3>
+            <form th:action="@{/user/complaints/{id}/feedback(id=${complaint.id})}" th:object="${feedbackRequest}" method="post">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label small fw-semibold">Rating (1–5 Stars)</label>
+                  <select class="form-select form-select-sm" th:field="*{rating}" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                  </select>
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label small fw-semibold">Comments</label>
+                  <input class="form-control form-control-sm" th:field="*{comments}" maxlength="1500" placeholder="Share your experience">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm mt-3">Submit Feedback</button>
+            </form>
+          </div>
+
+          <div class="surface-card p-4 mb-4" th:if="${feedbackOpt != null}">
+            <h3 class="h6 fw-bold mb-2">Your Submitted Feedback</h3>
+            <div class="small"><strong>Rating:</strong> <span class="id-pill" th:text="${feedbackOpt.rating + ' / 5'}"></span></div>
+            <div class="small text-secondary mt-1" th:text="${feedbackOpt.comments}"></div>
+          </div>
+
+          <!-- Comments -->
+          <div class="surface-card p-4 no-print">
+            <h3 class="h6 fw-bold mb-3">Progress Comments</h3>
+            <div class="small text-secondary mb-3" th:if="${#lists.isEmpty(comments)}">No comments yet.</div>
+            <div class="mb-3" th:each="cm : ${comments}">
+              <div class="p-3 bg-light rounded border">
+                <div class="d-flex justify-content-between small">
+                  <strong th:text="${cm.author.fullName}">Author</strong>
+                  <span class="text-secondary" th:text="${#temporals.format(cm.createdAt, 'dd MMM yyyy HH:mm')}"></span>
+                </div>
+                <div class="small mt-1" th:text="${cm.commentText}"></div>
+              </div>
+            </div>
+            <form th:action="@{/user/complaints/{id}/comment(id=${complaint.id})}" method="post" class="d-flex gap-2">
+              <input name="commentText" class="form-control form-control-sm" required placeholder="Add a comment...">
+              <button class="btn btn-sm btn-primary">Post</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-1">Tracking Timeline</h3>
+            <p class="small text-secondary mb-3">Audit trail for <span class="tabular-nums" th:text="${complaint.complaintNumber}"></span></p>
+            <ul class="timeline">
+              <li class="timeline-item" th:each="h : ${historyList}">
+                <span class="timeline-dot"></span>
+                <div class="small fw-semibold text-dark" th:text="${h.newStatus.displayName}"></div>
+                <div class="small text-secondary mt-1" th:text="${h.remarks}"></div>
+                <div class="text-secondary mt-1" style="font-size:11.5px">
+                  <span th:text="${#temporals.format(h.createdAt, 'MMM dd, yyyy • hh:mm a')}"></span> &middot;
+                  <span th:text="${h.performedBy.fullName}"></span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: imageModal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

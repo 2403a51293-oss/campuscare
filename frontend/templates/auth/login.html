@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign In')}"></head>
+<body>
+<div class="auth-split">
+  <aside class="auth-brand-panel d-none d-lg-flex">
+    <div class="d-flex align-items-center justify-content-between">
+      <a th:href="@{/}" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2455E6"/>
+          <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong class="fs-5 fw-bold">CampusCare</strong>
+      </a>
+      <a th:href="@{/}" class="small text-decoration-none" style="color: #CBD5E1;">Back to Home</a>
+    </div>
+
+    <div class="my-auto py-4" style="max-width: 480px;">
+      <h2 class="auth-brand-title mb-3">Accountable grievance tracking for every student and department.</h2>
+      <p class="mb-4" style="color: #94A3B8; font-size: 0.95rem; line-height: 1.6;">Sign in to submit a new complaint, check live SLA progress, or respond to department review notes.</p>
+      <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small" style="color: #CBD5E1;">
+        <li class="d-flex align-items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Direct routing to verified university offices with published SLAs</span>
+        </li>
+        <li class="d-flex align-items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Timestamped audit log and automatic deadline escalation</span>
+        </li>
+        <li class="d-flex align-items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Role-based access control protected by BCrypt &amp; CSRF</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="pt-3 border-top d-flex align-items-center justify-content-between small" style="border-color: rgba(255,255,255,0.12) !important; color: #94A3B8;">
+      <span>Office of Student Affairs &amp; Ombuds Governance</span>
+      <span>BCrypt &amp; CSRF Secured</span>
+    </div>
+  </aside>
+
+  <main class="auth-form-panel">
+    <div class="d-flex d-lg-none align-items-center justify-content-between w-100 mb-4" style="max-width: 440px;">
+      <a th:href="@{/}" class="d-inline-flex align-items-center gap-2 text-dark text-decoration-none fw-bold">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2455E6"/>
+          <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CampusCare</span>
+      </a>
+      <a th:href="@{/}" class="small text-secondary text-decoration-none">Back to Home</a>
+    </div>
+
+    <div class="auth-card" style="max-width: 440px;">
+      <h1 class="h4 fw-bold mb-1" style="letter-spacing: -0.015em;">Sign in to CampusCare</h1>
+      <p class="text-secondary small mb-4">Enter your university email and password to access your portal.</p>
+
+      <div th:if="${success}" class="alert alert-success small" th:text="${success}"></div>
+      <div th:if="${param.logout}" class="alert alert-success small">You have been signed out safely.</div>
+      <div th:if="${param.expired}" class="alert alert-warning small">Your session expired. Please sign in again.</div>
+      <div th:if="${param.error != null and param.error[0] == 'locked'}" class="alert alert-danger small">Account temporarily locked due to multiple failed attempts. Try again later or contact an administrator.</div>
+      <div th:if="${param.error != null and param.error[0] == 'disabled'}" class="alert alert-danger small">Your account is inactive. Contact an administrator.</div>
+      <div th:if="${param.error != null and param.error[0] == 'invalid'}" class="alert alert-danger small">Invalid email or password.</div>
+
+      <form th:action="@{/login}" method="post" data-loading="Signing in...">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="loginEmail">University Email</label>
+          <input id="loginEmail" class="form-control" type="email" name="username" placeholder="name@university.edu" required autofocus>
+        </div>
+        <div class="mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label small fw-semibold mb-0" for="loginPassword">Password</label>
+            <a th:href="@{/forgot-password}" class="small fw-medium text-decoration-none">Forgot password?</a>
+          </div>
+          <div class="input-group-auth">
+            <input id="loginPassword" class="form-control" type="password" name="password" placeholder="Enter your password" required>
+            <button class="auth-eye-btn" type="button" data-toggle-password="loginPassword" data-toggle-icon aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-auth-submit">Sign In</button>
+      </form>
+
+      <div class="text-center mt-4 pt-3 border-top small text-secondary">
+        Don't have a CampusCare account? <a th:href="@{/register}" class="fw-semibold text-decoration-none">Register</a>
+      </div>
+    </div>
+  </main>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

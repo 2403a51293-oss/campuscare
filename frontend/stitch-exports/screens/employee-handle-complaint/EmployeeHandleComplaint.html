@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Handle Complaint — CampusCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Collapsible Deep Navy Left Sidebar -->
+    <aside id="portal-sidebar" class="hidden lg:flex w-64 bg-deep-navy text-on-deep-navy border-r border-deep-navy-muted flex-col justify-between shrink-0">
+      <div class="flex flex-col gap-lg p-md">
+        <div class="flex items-center justify-between gap-sm px-xs pt-xs">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2455E6"/>
+              <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-sidebar-label class="font-headline text-title-lg text-on-deep-navy truncate">CampusCare</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-deep-navy-subtle hover:text-on-deep-navy hover:bg-deep-navy-muted transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M9 3v18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Employee Portal Navigation" class="flex flex-col gap-xs">
+          <a href="../employee-dashboard/EmployeeDashboard.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"/>
+              <rect width="7" height="5" x="14" y="3" rx="1"/>
+              <rect width="7" height="9" x="14" y="12" rx="1"/>
+              <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Dashboard</span>
+          </a>
+
+          <a href="../employee-handle-complaint/EmployeeHandleComplaint.html" aria-current="page" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Handle Complaint</span>
+          </a>
+
+          <a href="../notification-center/NotificationCenter.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Notifications</span>
+          </a>
+
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Profile &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-deep-navy-muted flex flex-col gap-sm">
+        <div class="flex items-center gap-sm px-xs">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">VP</div>
+          <div data-sidebar-label class="min-w-0">
+            <p class="font-label text-label-md text-on-deep-navy truncate">Vikram Patel</p>
+            <p class="font-body text-label-sm text-deep-navy-subtle tabular-nums truncate">EMP-019 • Facilities</p>
+          </div>
+        </div>
+        <a href="../login-page/LoginPage.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+          </svg>
+          <span data-sidebar-label>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky White Topbar -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-border h-16 px-md lg:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-primary-text hover:bg-surface-subtle">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="17" y2="17"/>
+            </svg>
+          </button>
+          <h1 class="font-headline text-title-lg text-primary-text truncate">Employee Handle Complaint</h1>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="relative">
+            <button id="notif-btn" type="button" aria-label="Notifications (3 unread)" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border bg-surface text-secondary-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
+            </button>
+            <div id="notif-menu" class="hidden absolute right-0 mt-sm w-80 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border flex items-center justify-between">
+                <span class="font-label text-label-lg text-primary-text">Assignments</span>
+                <a href="../notification-center/NotificationCenter.html" class="font-label text-label-sm text-primary">View All</a>
+              </div>
+              <div class="divide-y divide-border">
+                <a href="../employee-handle-complaint/EmployeeHandleComplaint.html" class="block px-md py-sm hover:bg-surface-subtle">
+                  <p class="font-label text-label-md text-primary-text">New case assigned: OCMS-2026-004826</p>
+                  <p class="font-body text-body-sm text-secondary-text">Chiller fault in Science Block • 15m ago</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs min-h-10 rounded border border-border bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-sm">VP</span>
+              <span class="hidden sm:inline font-label text-label-md text-primary-text">Vikram Patel</span>
+              <svg class="w-4 h-4 text-secondary-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-sm w-56 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-primary-text">Vikram Patel</p>
+                <p class="font-body text-label-sm text-secondary-text truncate">v.patel@university.edu</p>
+              </div>
+              <div class="py-xs">
+                <a href="../employee-dashboard/EmployeeDashboard.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">Employee Dashboard</a>
+                <a href="../user-profile/UserProfile.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">Profile &amp; Security</a>
+              </div>
+              <div class="border-t border-border py-xs">
+                <a href="../login-page/LoginPage.html" class="block px-md py-sm font-label text-label-md text-danger hover:bg-danger-container">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-md lg:p-xl flex flex-col gap-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Top Case Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm flex-wrap">
+            <a href="../employee-dashboard/EmployeeDashboard.html" class="inline-flex items-center gap-xs font-label text-label-md text-secondary-text hover:text-primary-text">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              Back to Queue
+            </a>
+            <span class="text-border">/</span>
+            <span class="font-label text-label-md text-primary-text tabular-nums">OCMS-2026-004810</span>
+            <span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Urgent</span>
+          </div>
+          <div id="emp-toast" class="hidden px-sm py-xs rounded bg-success-container text-on-success-container font-label text-label-sm">
+            Work status updated and logged to activity timeline.
+          </div>
+        </div>
+
+        <!-- Two-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- Left Column: Details, Contact & Location, Evidence Gallery, Comments & Activity Timeline -->
+          <div class="lg:col-span-7 flex flex-col gap-lg">
+
+            <!-- Complaint Details + Contact & Location -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <header class="border-b border-border pb-md flex flex-col gap-xs">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span class="font-label text-label-sm text-secondary-text tabular-nums">OCMS-2026-004810</span>
+                  <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Assigned to You</span>
+                  <span class="font-label text-label-sm text-danger tabular-nums">SLA Due: Dec 21, 02:00 PM</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-primary-text">Chilled Water Pipe Condensation Leak in Lab 201</h2>
+              </header>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-md font-body text-body-sm">
+                <div>
+                  <dt class="font-label text-label-sm text-secondary-text">Complainant</dt>
+                  <dd class="text-primary-text">Aarav Sharma (STU-2026-0842)</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-secondary-text">Contact Phone &amp; Email</dt>
+                  <dd class="text-primary-text tabular-nums">+91 98204 51290 • a.sharma@university.edu</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-secondary-text">Building &amp; Room</dt>
+                  <dd class="text-primary-text">North Wing Academic Block, Room 201</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-secondary-text">Exact Location</dt>
+                  <dd class="text-primary-text">Ceiling duct above Server Rack B</dd>
+                </div>
+              </dl>
+
+              <div class="pt-xs border-t border-border">
+                <h3 class="font-label text-label-md text-primary-text mb-xs">Reported Issue</h3>
+                <p class="font-body text-body-md text-primary-text text-pretty">
+                  Steady dripping from the chilled water return line directly above the lab instrumentation bench. Thermostat controller is displaying error E-14 and ambient humidity has spiked.
+                </p>
+              </div>
+            </section>
+
+            <!-- Evidence Gallery -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Evidence Gallery (2)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <figure class="border border-border rounded-lg overflow-hidden bg-surface-subtle">
+                  <img src="../../images/evidence_hvac_unit.jpg" alt="Ceiling HVAC vent showing condensation" class="w-full h-44 object-cover">
+                  <figcaption class="px-sm py-xs font-label text-label-sm text-secondary-text">hvac_duct_vent.jpg</figcaption>
+                </figure>
+                <figure class="border border-border rounded-lg overflow-hidden bg-surface-subtle">
+                  <img src="../../images/evidence_thermostat_panel.jpg" alt="Wall thermostat showing error code E-14" class="w-full h-44 object-cover">
+                  <figcaption class="px-sm py-xs font-label text-label-sm text-secondary-text">thermostat_error_e14.jpg</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <!-- Activity Timeline -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Activity Timeline</h3>
+              <ol class="flex flex-col gap-md border-l-2 border-border pl-md ml-xs">
+                <li class="relative">
+                  <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-primary"></span>
+                  <p class="font-label text-label-md text-primary-text">Assigned to Vikram Patel (EMP-019)</p>
+                  <p class="font-body text-body-sm text-secondary-text">Dr. Meera Nair • Dec 21, 08:30 AM</p>
+                </li>
+                <li class="relative">
+                  <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-secondary-text"></span>
+                  <p class="font-label text-label-md text-primary-text">Complaint Submitted by Student</p>
+                  <p class="font-body text-body-sm text-secondary-text">Aarav Sharma • Dec 21, 08:05 AM</p>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Comments -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Comments</h3>
+              <div class="p-md rounded-lg border border-border bg-surface-subtle flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="font-label text-label-md text-primary-text">Dr. Meera Nair (Admin)</span>
+                  <span class="font-body text-label-sm text-secondary-text tabular-nums">Dec 21, 08:32 AM</span>
+                </div>
+                <p class="font-body text-body-sm text-primary-text">Please prioritize Lab 201 inspection before afternoon classes begin at 2:00 PM.</p>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Accept & Start Work, Post Progress Update, Mark as Resolved, Request Reassignment -->
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+
+            <!-- Accept & Start Work Card -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-primary-text">Accept &amp; Start Work</h3>
+              <p class="font-body text-body-sm text-secondary-text">Acknowledge assignment and transition this ticket to In Progress.</p>
+              <button type="button" data-emp-action class="w-full min-h-10 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                Accept &amp; Start Work
+              </button>
+            </section>
+
+            <!-- Post Progress Update Form -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Post Progress Update</h3>
+              <form class="flex flex-col gap-sm">
+                <label for="progress-note" class="font-label text-label-md text-primary-text">Field Inspection Note</label>
+                <textarea id="progress-note" rows="3" placeholder="Describe diagnostics, parts ordered, or temporary containment..." class="w-full rounded border border-border bg-surface p-sm font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                <button type="button" data-emp-action class="w-full min-h-10 rounded border border-border bg-surface hover:bg-surface-subtle text-primary-text font-label text-label-lg transition-colors duration-state-change">
+                  Post Progress Update
+                </button>
+              </form>
+            </section>
+
+            <!-- Mark as Resolved Card -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Mark as Resolved</h3>
+              <form class="flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="resolution-remarks" class="font-label text-label-md text-primary-text">Resolution Remarks *</label>
+                  <textarea id="resolution-remarks" rows="3" placeholder="Summarize root cause and completed repair..." class="w-full rounded border border-border bg-surface p-sm font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-primary-text">Resolution Proof Images</span>
+                  <label for="proof-upload" class="flex flex-col items-center justify-center gap-xs p-md border border-dashed border-border-strong rounded-lg bg-surface-subtle hover:bg-primary-container cursor-pointer transition-colors duration-state-change text-center">
+                    <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" x2="12" y1="3" y2="15"/>
+                    </svg>
+                    <span class="font-label text-label-sm text-primary-text">Upload after-repair photos (JPG, PNG)</span>
+                    <input id="proof-upload" type="file" multiple accept="image/*" class="sr-only">
+                  </label>
+                </div>
+
+                <button type="button" data-emp-action class="w-full min-h-10 rounded bg-success-container hover:bg-surface-subtle border border-border text-on-success-container font-label text-label-lg transition-colors duration-state-change">
+                  Submit &amp; Mark as Resolved
+                </button>
+              </form>
+            </section>
+
+            <!-- Request Reassignment Form -->
+            <section class="bg-surface border border-border rounded-lg p-lg shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col gap-md">
+              <h3 class="font-headline text-title-lg text-primary-text">Request Reassignment</h3>
+              <form class="flex flex-col gap-sm">
+                <label for="reassign-reason" class="font-label text-label-md text-primary-text">Reason for Transfer</label>
+                <select id="reassign-reason" class="w-full min-h-10 rounded border border-border bg-surface px-sm font-body text-body-sm text-primary-text focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Requires specialized contractor / equipment</option>
+                  <option>Outside Campus Facilities jurisdiction</option>
+                  <option>Staff shift conflict / leave</option>
+                </select>
+                <button type="button" data-emp-action class="w-full min-h-10 rounded border border-border bg-surface hover:bg-danger-container text-danger font-label text-label-md transition-colors duration-state-change">
+                  Request Reassignment
+                </button>
+              </form>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('portal-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) {
+            el.classList.toggle('hidden', collapsed);
+          });
+        });
+      }
+
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      function setupDropdown(btnId, menuId) {
+        var btn = document.getElementById(btnId);
+        var menu = document.getElementById(menuId);
+        if (!btn || !menu) return;
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = menu.classList.contains('hidden');
+          document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+          menu.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      setupDropdown('notif-btn', 'notif-menu');
+      setupDropdown('profile-btn', 'profile-menu');
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+      });
+
+      var toast = document.getElementById('emp-toast');
+      document.querySelectorAll('[data-emp-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (toast) {
+            toast.classList.remove('hidden');
+            setTimeout(function () { toast.classList.add('hidden'); }, 3500);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

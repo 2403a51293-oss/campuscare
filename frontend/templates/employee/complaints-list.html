@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Assigned Complaints')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Assigned Complaints')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+      <div class="surface-card">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Reference</th><th>Title</th><th>Submitted By</th><th>Location</th><th>Priority</th><th>Status</th><th>Deadline</th><th></th></tr></thead>
+            <tbody>
+              <tr th:each="c : ${complaintsPage.content}">
+                <td class="fw-semibold" th:text="${c.complaintNumber}"></td>
+                <td th:text="${c.title}"></td>
+                <td th:text="${c.user.fullName}"></td>
+                <td th:text="${c.building + (c.roomNumber != null ? ' / ' + c.roomNumber : '')}"></td>
+                <td><span class="status-badge" th:classappend="${c.priority.badgeClass}" th:text="${c.priority.displayName}"></span></td>
+                <td><span class="status-badge" th:classappend="${c.status.badgeClass}" th:text="${c.status.displayName}"></span></td>
+                <td th:classappend="${c.overdue} ? 'text-danger fw-semibold'" th:text="${c.expectedResolutionDate != null ? #temporals.format(c.expectedResolutionDate, 'dd MMM yyyy HH:mm') : '-'}"></td>
+                <td><a class="btn btn-sm btn-primary" th:href="@{/employee/complaints/{id}(id=${c.id})}">Handle</a></td>
+              </tr>
+              <tr th:if="${complaintsPage.empty}">
+                <td colspan="8" class="text-center py-5 text-secondary">No assigned complaints found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <nav th:replace="~{fragments/layout :: pagination(${complaintsPage}, '/employee/complaints')}"></nav>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

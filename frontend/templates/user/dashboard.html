@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Dashboard')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('Student Dashboard')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <!-- Stitch Welcome Banner -->
+      <div class="surface-card p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+            <h2 class="h4 fw-bold mb-0">Welcome back, <span th:text="${user.fullName}">User</span></h2>
+            <span class="id-pill" th:if="${user.collegeId != null}" th:text="${user.collegeId}">STU-2026</span>
+          </div>
+          <p class="text-secondary small mb-0">
+            <span th:text="${user.academicDepartment != null ? user.academicDepartment.name : 'University Member'}">Department</span>
+            &middot; <strong class="text-dark" th:text="${stats.resolved + ' resolved case(s)'}">0 resolved</strong> awaiting your verification.
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+          <form th:action="@{/user/track}" method="get" class="d-flex gap-2">
+            <input name="complaintNumber" class="form-control form-control-sm" placeholder="OCMS-2026-..." style="width:165px">
+            <button class="btn btn-sm btn-outline-secondary fw-medium" type="submit">Track</button>
+          </form>
+          <a th:href="@{/user/complaints/new}" class="btn btn-sm btn-primary fw-semibold px-3">+ Submit Complaint</a>
+        </div>
+      </div>
+
+      <!-- 7 Stitch KPI Cards with Status Dots -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Total</span><span class="kpi-dot" style="background:#172033"></span></div><div class="stat-value" th:text="${stats.total}">0</div></div></div>
+        <div class="col-6 col-md-3 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Submitted</span><span class="kpi-dot" style="background:#2455E6"></span></div><div class="stat-value text-primary" th:text="${stats.submitted}">0</div></div></div>
+        <div class="col-6 col-md-3 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Assigned</span><span class="kpi-dot" style="background:#4F46E5"></span></div><div class="stat-value" th:text="${stats.assigned}">0</div></div></div>
+        <div class="col-6 col-md-3 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">In Progress</span><span class="kpi-dot" style="background:#D97706"></span></div><div class="stat-value text-warning" th:text="${stats.inProgress}">0</div></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Resolved</span><span class="kpi-dot" style="background:#16A34A"></span></div><div class="stat-value text-success" th:text="${stats.resolved}">0</div></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Closed</span><span class="kpi-dot" style="background:#667085"></span></div><div class="stat-value text-secondary" th:text="${stats.closed}">0</div></div></div>
+        <div class="col-6 col-md-4 col-xl"><div class="stat-card"><div class="d-flex justify-content-between align-items-center"><span class="stat-label">Rejected</span><span class="kpi-dot" style="background:#DC2626"></span></div><div class="stat-value text-danger" th:text="${stats.rejected}">0</div></div></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="surface-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h3 class="h6 fw-bold mb-0">Recent Complaints</h3>
+                <p class="small text-secondary mb-0">Your latest submissions and active department reviews</p>
+              </div>
+              <a th:href="@{/user/complaints}" class="small fw-semibold">View All &rarr;</a>
+            </div>
+            <div class="table-responsive" th:if="${!#lists.isEmpty(recentComplaints)}">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Reference</th><th>Title &amp; Department</th><th>Status</th><th>Submitted</th><th class="text-end">Action</th></tr></thead>
+                <tbody>
+                  <tr th:each="c : ${recentComplaints}">
+                    <td><a th:href="@{/user/complaints/{id}(id=${c.id})}" class="fw-semibold tabular-nums" th:text="${c.complaintNumber}"></a></td>
+                    <td>
+                      <div class="fw-medium text-dark" th:text="${c.title}"></div>
+                      <div class="small text-secondary" th:text="${c.department.name}"></div>
+                    </td>
+                    <td><span class="status-badge" th:classappend="${c.status.badgeClass}" th:text="${c.status.displayName}"></span></td>
+                    <td class="small text-secondary" th:text="${#temporals.format(c.createdAt, 'MMM dd, yyyy')}"></td>
+                    <td class="text-end"><a class="small fw-semibold" th:href="@{/user/complaints/{id}(id=${c.id})}">Details</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="text-center py-5 text-secondary" th:if="${#lists.isEmpty(recentComplaints)}">
+              <p class="mb-2">You have not submitted any complaints yet.</p>
+              <a th:href="@{/user/complaints/new}" class="btn btn-sm btn-primary">Submit your first complaint</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="surface-card p-4 mb-4">
+            <h3 class="h6 fw-bold mb-1">Status Distribution</h3>
+            <p class="small text-secondary mb-3">Breakdown of your <span th:text="${stats.total}">0</span> submitted cases</p>
+            <canvas id="userStatusChart"></canvas>
+          </div>
+          <div class="surface-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h6 fw-bold mb-0">Recent Notifications</h3>
+              <span class="id-pill" th:if="${unreadNotifications > 0}" th:text="${unreadNotifications + ' New'}">0 New</span>
+            </div>
+            <div class="small text-secondary" th:if="${#lists.isEmpty(recentNotifications)}">No notifications yet.</div>
+            <ul class="list-unstyled mb-0" th:if="${!#lists.isEmpty(recentNotifications)}">
+              <li class="py-2 border-bottom small d-flex gap-2 align-items-start" th:each="n : ${recentNotifications}">
+                <span class="kpi-dot mt-1" th:style="${!n.read} ? 'background:#2455E6' : 'background:#CBD5E1'"></span>
+                <div>
+                  <div class="fw-semibold text-dark" th:text="${n.title}"></div>
+                  <div class="text-secondary" th:text="${n.message}"></div>
+                </div>
+              </li>
+            </ul>
+            <div class="mt-2 text-end"><a th:href="@{/notifications}" class="small fw-semibold">View all &rarr;</a></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:src="@{/js/charts.js}"></script>
+<script th:inline="javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    const labels = ['Submitted', 'Assigned', 'In Progress', 'Resolved', 'Closed', 'Rejected'];
+    const values = [
+      /*[[${stats.submitted}]]*/ 0,
+      /*[[${stats.assigned}]]*/ 0,
+      /*[[${stats.inProgress}]]*/ 0,
+      /*[[${stats.resolved}]]*/ 0,
+      /*[[${stats.closed}]]*/ 0,
+      /*[[${stats.rejected}]]*/ 0
+    ];
+    CampusCharts.drawDonutChart('userStatusChart', labels, values);
+  });
+</script>
+</body>
+</html>

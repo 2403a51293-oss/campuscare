@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('500 System Error')}"></head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 p-3">
+<div class="surface-card p-4 p-md-5 text-center" style="max-width: 480px;">
+  <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:48px;height:48px;background:#FFEDEA;color:#DC2626;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  </div>
+  <div><span class="status-badge badge-rejected mb-2">500 &bull; System Error</span></div>
+  <h1 class="h4 fw-bold mt-2 mb-2" th:text="${errorTitle != null ? errorTitle : 'Unexpected System Error'}">System Error</h1>
+  <p class="text-secondary small mb-4" th:text="${errorMessage != null ? errorMessage : 'An unexpected error occurred while processing your request.'}"></p>
+  <div class="d-flex justify-content-center gap-2">
+    <a th:href="@{/}" class="btn btn-primary btn-sm px-3 fw-semibold">Return Home</a>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary btn-sm px-3 fw-semibold">Go to Dashboard</a>
+  </div>
+</div>
+</body>
+</html>

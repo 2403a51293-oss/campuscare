@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile & Security')}"></head>
+<body>
+<div class="app-shell">
+  <aside th:replace="~{fragments/layout :: sidebar(${activeNav})}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: topbar('User Profile & Change Password')}"></header>
+    <main class="app-content">
+      <div th:replace="~{fragments/layout :: alerts}"></div>
+
+      <div class="row g-4" style="max-width: 1320px; margin: 0 auto;">
+        <div class="col-lg-4">
+          <div class="surface-card p-4 text-center h-100">
+            <img th:if="${user.profileImage != null}" th:src="@{/profile/avatar}" alt="Profile" class="rounded-circle mb-3 border" style="width:96px;height:96px;object-fit:cover;">
+            <div th:if="${user.profileImage == null}" class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3 fw-bold fs-2" style="width:96px;height:96px" th:text="${#strings.substring(user.fullName,0,1).toUpperCase()}">U</div>
+            <h2 class="h5 fw-bold mb-1" th:text="${user.fullName}">Name</h2>
+            <div class="mb-3">
+              <span class="badge rounded-pill px-3 py-1" style="background:#DCFCE7; color:#15803D; font-size:0.75rem; font-weight:600;"
+                    th:text="'Verified ' + ${user.role.displayName}">Verified User</span>
+            </div>
+
+            <form th:action="@{/profile/image}" method="post" enctype="multipart/form-data" class="mb-4">
+              <div class="d-flex flex-column gap-2">
+                <input type="file" name="image" accept="image/jpeg,image/png" class="form-control form-control-sm" required>
+                <button class="btn btn-sm btn-outline-secondary fw-semibold">Upload Avatar</button>
+              </div>
+            </form>
+
+            <dl class="row small text-start border-top pt-3 mb-0 gy-2">
+              <dt class="col-5 text-secondary fw-normal">Email</dt>
+              <dd class="col-7 text-end fw-medium text-dark text-truncate mb-0" th:text="${user.email}"></dd>
+
+              <th:block th:if="${user.collegeId != null}">
+                <dt class="col-5 text-secondary fw-normal">College ID</dt>
+                <dd class="col-7 text-end fw-medium text-dark tabular-nums mb-0" th:text="${user.collegeId}"></dd>
+              </th:block>
+
+              <th:block th:if="${user.employeeId != null}">
+                <dt class="col-5 text-secondary fw-normal">Employee ID</dt>
+                <dd class="col-7 text-end fw-medium text-dark tabular-nums mb-0" th:text="${user.employeeId}"></dd>
+              </th:block>
+
+              <th:block th:if="${user.academicDepartment != null}">
+                <dt class="col-5 text-secondary fw-normal">Department</dt>
+                <dd class="col-7 text-end fw-medium text-dark mb-0" th:text="${user.academicDepartment.name}"></dd>
+              </th:block>
+
+              <th:block th:if="${user.department != null}">
+                <dt class="col-5 text-secondary fw-normal">Department</dt>
+                <dd class="col-7 text-end fw-medium text-dark mb-0" th:text="${user.department.name}"></dd>
+              </th:block>
+
+              <dt class="col-5 text-secondary fw-normal">Member Since</dt>
+              <dd class="col-7 text-end fw-medium text-dark tabular-nums mb-0" th:text="${#temporals.format(user.createdAt, 'MMM dd, yyyy')}"></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="col-lg-8 d-flex flex-column gap-4">
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-1">Update Contact Information</h3>
+            <p class="small text-secondary mb-3">Keep your phone number and profile details current for SLA notifications.</p>
+            <form th:action="@{/profile/update}" th:object="${profileRequest}" method="post">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold" for="profFullName">Full Name</label>
+                  <input id="profFullName" class="form-control" th:field="*{fullName}" required>
+                  <div class="text-danger small" th:errors="*{fullName}"></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold" for="profEmail">University Email</label>
+                  <input id="profEmail" class="form-control bg-light" th:value="${user.email}" disabled readonly>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold" for="profMobile">Mobile Number</label>
+                  <input id="profMobile" class="form-control" th:field="*{mobileNumber}" required>
+                  <div class="text-danger small" th:errors="*{mobileNumber}"></div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-4">
+                <button class="btn btn-primary px-4 fw-semibold">Save Contact Information</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="surface-card p-4">
+            <h3 class="h6 fw-bold mb-1">Change Password</h3>
+            <p class="small text-secondary mb-3">Use a strong password with at least 8 characters, mixed case, and a symbol.</p>
+            <form th:action="@{/profile/password}" th:object="${passwordRequest}" method="post">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label small fw-semibold" for="curPwd">Current Password</label>
+                  <input id="curPwd" type="password" class="form-control" th:field="*{currentPassword}" placeholder="Enter current password" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold" for="newPwd">New Password</label>
+                  <input id="newPwd" type="password" class="form-control" th:field="*{newPassword}" placeholder="Minimum 8 characters" minlength="8" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold" for="confPwd">Confirm New Password</label>
+                  <input id="confPwd" type="password" class="form-control" th:field="*{confirmPassword}" placeholder="Re-enter new password" minlength="8" required>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-4">
+                <button class="btn btn-primary px-4 fw-semibold">Update Password</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+  </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

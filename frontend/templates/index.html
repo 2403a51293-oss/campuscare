@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('CampusCare — University Grievance Management System')}"></head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-2">
+  <div class="container" style="max-width: 1240px;">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-dark" th:href="@{/}">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#2455E6"/>
+        <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span style="font-family:'Plus Jakarta Sans','Inter',sans-serif; letter-spacing:-0.015em;">CampusCare</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary px-2" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary px-2" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary px-2" href="#departments">Departments</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium text-secondary px-2" href="#faq">FAQ</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-secondary px-3 py-2 fw-semibold" style="border-radius:8px; font-size:0.875rem;" th:href="@{/login}">Sign In</a>
+        <a class="btn btn-primary px-3 py-2 fw-semibold" style="border-radius:8px; font-size:0.875rem;" th:href="@{/register}">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section (Stitch Design) -->
+<section class="py-5 bg-white border-bottom">
+  <div class="container py-lg-4" style="max-width: 1240px;">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3 border" style="background:#EFEFFF;color:#002682;font-size:12px;font-weight:600;border-color:#DDE3FF !important;">
+          <span class="rounded-circle" style="width:6px;height:6px;background:#2455E6;"></span>
+          <span>Institutional Grievance &amp; SLA Portal</span>
+        </div>
+        <h1 class="fw-bold mb-3" style="font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.025em; color:#172033;">
+          Structured campus grievance resolution, built for accountability.
+        </h1>
+        <p class="mb-4" style="font-size: 16.5px; color:#667085; max-width: 540px; line-height:1.6;">
+          Submit academic, residential, or administrative complaints in under two minutes. Every case is routed to the responsible department head with a verified SLA timer and transparent audit trail.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a class="btn btn-primary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="min-height:44px; border-radius:8px;" th:href="@{/user/complaints/new}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Submit Complaint</span>
+          </a>
+          <a class="btn btn-outline-secondary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 text-dark" style="min-height:44px; border-radius:8px;" th:href="@{/user/track}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Track Complaint</span>
+          </a>
+        </div>
+        <div class="d-flex flex-wrap gap-4 small" style="color:#667085">
+          <span class="d-inline-flex align-items-center gap-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2455E6" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Verified College ID routing</span>
+          <span class="d-inline-flex align-items-center gap-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2455E6" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Evidence attachment support</span>
+          <span class="d-inline-flex align-items-center gap-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2455E6" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg> Real-time SLA tracking</span>
+        </div>
+      </div>
+
+      <!-- Stitch Original Campus-Themed Inline SVG Illustration -->
+      <div class="col-lg-6">
+        <div class="p-3 rounded-3 border" style="background:#F7F9FC;border-color:#E4E7EC !important;box-shadow:0 2px 6px rgba(16,24,40,0.04);">
+          <svg viewBox="0 0 480 380" fill="none" class="w-100 h-auto" role="img" aria-label="CampusCare university grievance routing and SLA tracking illustration">
+            <rect width="480" height="380" rx="10" fill="#F7F9FC"/>
+            <path d="M0 95H480M0 190H480M0 285H480M120 0V380M240 0V380M360 0V380" stroke="#E4E7EC" stroke-width="1"/>
+            <rect x="44" y="138" width="236" height="198" rx="6" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+            <path d="M32 138L162 66L292 138H32Z" fill="#101828"/>
+            <circle cx="162" cy="108" r="12" fill="#2455E6"/>
+            <path d="M157 108L160.5 111.5L167.5 104.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="40" y="138" width="244" height="12" rx="2" fill="#293041"/>
+            <rect x="64" y="150" width="20" height="156" fill="#F7F9FC" stroke="#E4E7EC" stroke-width="1.5"/>
+            <rect x="114" y="150" width="20" height="156" fill="#F7F9FC" stroke="#E4E7EC" stroke-width="1.5"/>
+            <rect x="190" y="150" width="20" height="156" fill="#F7F9FC" stroke="#E4E7EC" stroke-width="1.5"/>
+            <rect x="240" y="150" width="20" height="156" fill="#F7F9FC" stroke="#E4E7EC" stroke-width="1.5"/>
+            <rect x="146" y="218" width="32" height="88" rx="16" fill="#101828"/>
+            <rect x="34" y="306" width="256" height="14" rx="2" fill="#E4E7EC"/>
+            <rect x="24" y="320" width="276" height="16" rx="2" fill="#BDC7DE"/>
+            <rect x="206" y="42" width="248" height="154" rx="10" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+            <rect x="222" y="58" width="104" height="22" rx="11" fill="#EFEFFF"/>
+            <text x="232" y="73" fill="#2455E6" font-family="Inter, sans-serif" font-size="11" font-weight="600">OCMS-2026-01</text>
+            <rect x="364" y="58" width="74" height="22" rx="11" fill="#DCFCE7"/>
+            <circle cx="376" cy="69" r="3.5" fill="#16A34A"/>
+            <text x="385" y="73" fill="#15803D" font-family="Inter, sans-serif" font-size="11" font-weight="600">24h SLA</text>
+            <text x="222" y="106" fill="#172033" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Hostel Wing B HVAC</text>
+            <text x="222" y="126" fill="#667085" font-family="Inter, sans-serif" font-size="12">Assigned: Facilities</text>
+            <rect x="222" y="148" width="214" height="6" rx="3" fill="#E4E7EC"/>
+            <rect x="222" y="148" width="154" height="6" rx="3" fill="#2455E6"/>
+            <text x="222" y="176" fill="#667085" font-family="Inter, sans-serif" font-size="11">Triage complete • Technician dispatched</text>
+            <rect x="216" y="230" width="242" height="76" rx="10" fill="#101828"/>
+            <circle cx="244" cy="268" r="14" fill="#2455E6"/>
+            <path d="M238 268L242 272L250 264" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="270" y="262" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="600">Audit Trail Verified</text>
+            <text x="270" y="281" fill="#BFC6DC" font-family="Inter, sans-serif" font-size="11">Auto-escalates if SLA breaches</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Platform Statistics -->
+<section class="py-5 border-bottom" style="background:#F7F9FC;">
+  <div class="container" style="max-width: 1240px;">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card h-100 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-medium text-secondary">Complaints Submitted</span>
+            <span class="badge rounded-pill" style="background:#EFF6FF;color:#2455E6;font-size:11px;">Live</span>
+          </div>
+          <div class="stat-value mb-1" style="font-size:2rem; color:#172033;" th:text="${stats.totalComplaints}">0</div>
+          <div class="small text-secondary">All recorded institutional cases</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card h-100 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-medium text-secondary">Cases Resolved</span>
+            <span class="badge rounded-pill" style="background:#DCFCE7;color:#15803D;font-size:11px;">Verified</span>
+          </div>
+          <div class="stat-value mb-1" style="font-size:2rem; color:#172033;" th:text="${stats.resolvedComplaints}">0</div>
+          <div class="small text-secondary">Closed with resolution proof</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card h-100 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-medium text-secondary">Active Departments</span>
+            <span class="badge rounded-pill" style="background:#EFF6FF;color:#2455E6;font-size:11px;">100% SLA</span>
+          </div>
+          <div class="stat-value mb-1" style="font-size:2rem; color:#172033;" th:text="${stats.departments}">0</div>
+          <div class="small text-secondary">Academic, hostel &amp; ops offices</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card h-100 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-medium text-secondary">Resolution Rate</span>
+            <span class="badge rounded-pill" style="background:#F1F5F9;color:#475569;font-size:11px;">2026</span>
+          </div>
+          <div class="stat-value mb-1" style="font-size:2rem; color:#172033;"><span th:text="${stats.resolutionRate}">0</span>%</div>
+          <div class="small text-secondary">Institutional SLA completion rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How CampusCare Works -->
+<section id="how-it-works" class="py-5 bg-white border-bottom">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-2">How CampusCare Works</h2>
+    <p class="text-secondary small mb-4">A predictable four-stage workflow from initial filing to verified closure.</p>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3"><div class="surface-card p-4 h-100" style="background:#F7F9FC"><span class="badge text-bg-primary mb-2">Stage 1</span><h3 class="h6 fw-bold">File &amp; Categorize</h3><p class="text-secondary small mb-0">Select category, location, priority, and attach up to 5 photo proofs.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="surface-card p-4 h-100" style="background:#F7F9FC"><span class="badge text-bg-primary mb-2">Stage 2</span><h3 class="h6 fw-bold">Admin Triage &amp; Assign</h3><p class="text-secondary small mb-0">Receives a unique OCMS reference ID and routes to department staff.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="surface-card p-4 h-100" style="background:#F7F9FC"><span class="badge text-bg-primary mb-2">Stage 3</span><h3 class="h6 fw-bold">SLA-Tracked Review</h3><p class="text-secondary small mb-0">Follow live milestones and officer notes. Overdue cases auto-escalate.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="surface-card p-4 h-100" style="background:#F7F9FC"><span class="badge text-bg-primary mb-2">Stage 4</span><h3 class="h6 fw-bold">Verified Closure</h3><p class="text-secondary small mb-0">Review resolution proof, rate 1–5 stars, or reopen if unresolved.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Complaint Categories -->
+<section id="categories" class="py-5 border-bottom" style="background:#F7F9FC;">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-2">Complaint Categories</h2>
+    <p class="text-secondary small mb-4">Select the domain that best matches your concern.</p>
+    <div class="row g-3">
+      <div class="col-sm-6 col-md-4 col-lg-3" th:each="cat : ${categories}">
+        <div class="surface-card p-3 h-100">
+          <div class="fw-semibold text-dark small" th:text="${cat.name}">Category</div>
+          <div class="text-secondary mt-1" style="font-size:12.5px" th:text="${cat.description}">Description</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Departments -->
+<section id="departments" class="py-5 bg-white border-bottom">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-2">Service Departments &amp; SLA Standards</h2>
+    <p class="text-secondary small mb-4">Dedicated university offices accountable to published resolution deadlines.</p>
+    <div class="row g-3">
+      <div class="col-md-4" th:each="dept : ${departments}">
+        <div class="surface-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <strong class="small" th:text="${dept.name}">Department</strong>
+            <span class="badge rounded-pill tabular-nums" style="background:#EFEFFF;color:#002682;" th:text="${dept.defaultSlaHours + 'h SLA'}">72h SLA</span>
+          </div>
+          <p class="text-secondary mb-0 mt-1" style="font-size:12.5px" th:text="${dept.description}">Description</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ & Support -->
+<section id="faq" class="py-5" style="background:#F7F9FC;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2 class="h4 fw-bold mb-3">Frequently Asked Questions</h2>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Who can submit a complaint?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body small text-secondary">Any registered student or college member with a valid College ID can register and submit complaints.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How do I track my complaint?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small text-secondary">Sign in and enter your reference number (e.g., OCMS-2026-000001) on Track Complaint. Private details are protected by ownership verification.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">What if an issue is not resolved properly?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small text-secondary">You can reopen any resolved complaint with a reason so administrators can reassign and resolve it.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5" id="support">
+        <div class="surface-card p-4">
+          <h3 class="h5 fw-bold mb-2">Campus Grievance Support</h3>
+          <p class="text-secondary small">Contact the Grievance Redressal Cell for account assistance or admin-issued password recovery codes.</p>
+          <ul class="list-unstyled small text-secondary mb-3">
+            <li><strong>Office:</strong> Administrative Block, Room 104</li>
+            <li><strong>Email:</strong> grievance@college.edu</li>
+            <li><strong>Hours:</strong> Mon – Sat, 9:00 AM – 5:30 PM</li>
+          </ul>
+          <a class="btn btn-outline-primary btn-sm" th:href="@{/forgot-password}">Use Recovery Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 text-light" style="background-color:#101828">
+  <div class="container d-flex justify-content-between flex-wrap gap-2 small">
+    <span>&copy; 2026 CampusCare Online Complaint Management System</span>
+    <span style="color:#BFC6DC">University Grievance Redressal Portal</span>
+  </div>
+</footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

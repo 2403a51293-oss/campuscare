@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Denied &amp; Error State — CampusCare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Collapsible Deep Navy Left Sidebar -->
+    <aside id="portal-sidebar" class="hidden lg:flex w-64 bg-deep-navy text-on-deep-navy border-r border-deep-navy-muted flex-col justify-between shrink-0">
+      <div class="flex flex-col gap-lg p-md">
+        <div class="flex items-center justify-between gap-sm px-xs pt-xs">
+          <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#2455E6"/>
+              <path d="M16 6L24 9.5V15.5C24 20.5 20.6 24.9 16 26C11.4 24.9 8 20.5 8 15.5V9.5L16 6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12.5 16L15 18.5L20 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-sidebar-label class="font-headline text-title-lg text-on-deep-navy truncate">CampusCare</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-deep-navy-subtle hover:text-on-deep-navy hover:bg-deep-navy-muted transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M9 3v18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Portal Navigation" class="flex flex-col gap-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"/>
+              <rect width="7" height="5" x="14" y="3" rx="1"/>
+              <rect width="7" height="9" x="14" y="12" rx="1"/>
+              <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Dashboard</span>
+          </a>
+
+          <a href="../my-complaints/MyComplaints.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" x2="16" y1="13" y2="13"/>
+              <line x1="8" x2="16" y1="17" y2="17"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">My Complaints</span>
+          </a>
+
+          <a href="../notification-center/NotificationCenter.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Notifications</span>
+          </a>
+
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span data-sidebar-label class="whitespace-nowrap">Profile &amp; Security</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-deep-navy-muted flex flex-col gap-sm">
+        <div class="flex items-center gap-sm px-xs">
+          <img src="../../images/student_avatar.jpg" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover border border-deep-navy-muted shrink-0">
+          <div data-sidebar-label class="min-w-0">
+            <p class="font-label text-label-md text-on-deep-navy truncate">Aarav Sharma</p>
+            <p class="font-body text-label-sm text-deep-navy-subtle tabular-nums truncate">STU-2026-0842</p>
+          </div>
+        </div>
+        <a href="../login-page/LoginPage.html" class="flex items-center gap-sm px-sm py-sm min-h-10 rounded text-deep-navy-subtle hover:bg-deep-navy-muted hover:text-on-deep-navy font-label text-label-md transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" x2="9" y1="12" y2="12"/>
+          </svg>
+          <span data-sidebar-label>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky White Topbar -->
+      <header class="sticky top-0 z-30 bg-surface border-b border-border h-16 px-md lg:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border text-primary-text hover:bg-surface-subtle">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="17" y2="17"/>
+            </svg>
+          </button>
+          <h1 class="font-headline text-title-lg text-primary-text truncate">System Status</h1>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="relative">
+            <button id="notif-btn" type="button" aria-label="Notifications (3 unread)" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-border bg-surface text-secondary-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-danger text-on-danger font-label text-label-sm tabular-nums">3</span>
+            </button>
+            <div id="notif-menu" class="hidden absolute right-0 mt-sm w-80 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border flex items-center justify-between">
+                <span class="font-label text-label-lg text-primary-text">Notifications</span>
+                <a href="../notification-center/NotificationCenter.html" class="font-label text-label-sm text-primary">View All</a>
+              </div>
+              <div class="divide-y divide-border">
+                <a href="../complaint-details/ComplaintDetails.html" class="block px-md py-sm hover:bg-surface-subtle">
+                  <p class="font-label text-label-md text-primary-text">OCMS-2026-004819 marked Resolved</p>
+                  <p class="font-body text-body-sm text-secondary-text">Please verify repair &amp; rate support • 18m ago</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <button id="profile-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-sm pl-xs pr-sm py-xs min-h-10 rounded border border-border bg-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <img src="../../images/student_avatar.jpg" alt="Aarav Sharma" class="w-7 h-7 rounded-full object-cover">
+              <span class="hidden sm:inline font-label text-label-md text-primary-text">Aarav Sharma</span>
+              <svg class="w-4 h-4 text-secondary-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-sm w-56 bg-surface border border-border rounded-lg shadow-[0_4px_12px_rgba(16,24,40,0.08)] z-40 overflow-hidden">
+              <div class="px-md py-sm border-b border-border">
+                <p class="font-label text-label-md text-primary-text">Aarav Sharma</p>
+                <p class="font-body text-label-sm text-secondary-text truncate">a.sharma@university.edu</p>
+              </div>
+              <div class="py-xs">
+                <a href="../student-dashboard/StudentDashboard.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">Student Dashboard</a>
+                <a href="../user-profile/UserProfile.html" class="block px-md py-sm font-body text-body-sm text-primary-text hover:bg-surface-subtle">Profile &amp; Password</a>
+              </div>
+              <div class="border-t border-border py-xs">
+                <a href="../login-page/LoginPage.html" class="block px-md py-sm font-label text-label-md text-danger hover:bg-danger-container">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Centered Institutional Error Card -->
+      <main class="flex-1 p-md lg:p-xl flex flex-col items-center justify-center gap-lg">
+        <section class="w-full max-w-lg bg-surface border border-border rounded-lg p-xl shadow-[0_1px_2px_rgba(16,24,40,0.04)] flex flex-col items-center text-center gap-md">
+
+          <!-- Error State Selector (403 / 404 / 500) -->
+          <div role="tablist" aria-label="Preview error state" class="inline-flex rounded border border-border bg-surface-subtle p-xs">
+            <button type="button" data-code="403" class="px-sm py-xs rounded-sm bg-surface text-primary-text font-label text-label-sm shadow-[0_1px_2px_rgba(16,24,40,0.04)]">403</button>
+            <button type="button" data-code="404" class="px-sm py-xs rounded-sm text-secondary-text hover:text-primary-text font-label text-label-sm">404</button>
+            <button type="button" data-code="500" class="px-sm py-xs rounded-sm text-secondary-text hover:text-primary-text font-label text-label-sm">500</button>
+          </div>
+
+          <div class="w-14 h-14 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" x2="12" y1="8" y2="12"/>
+              <line x1="12" x2="12.01" y1="16" y2="16"/>
+            </svg>
+          </div>
+
+          <span id="err-badge" class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums">403 • Access Denied</span>
+
+          <h2 id="err-heading" class="font-headline text-headline-md text-primary-text text-balance">You do not have permission to view this resource</h2>
+
+          <p id="err-body" class="font-body text-body-md text-secondary-text text-pretty">
+            This administrative grievance record or department console is restricted to authorized CampusCare officers. If you believe this is an error, contact the University Grievance Office.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-sm pt-xs w-full">
+            <a href="../landing-page/LandingPage.html" class="inline-flex items-center justify-center px-lg min-h-10 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              Return Home
+            </a>
+            <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center justify-center px-lg min-h-10 rounded border border-border bg-surface hover:bg-surface-subtle text-primary-text font-label text-label-lg transition-colors duration-state-change">
+              Go to Dashboard
+            </a>
+          </div>
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('portal-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) {
+            el.classList.toggle('hidden', collapsed);
+          });
+        });
+      }
+
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      function setupDropdown(btnId, menuId) {
+        var btn = document.getElementById(btnId);
+        var menu = document.getElementById(menuId);
+        if (!btn || !menu) return;
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = menu.classList.contains('hidden');
+          document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+          menu.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      setupDropdown('notif-btn', 'notif-menu');
+      setupDropdown('profile-btn', 'profile-menu');
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('#notif-menu, #profile-menu').forEach(function (m) { m.classList.add('hidden'); });
+      });
+
+      var states = {
+        '403': {
+          badge: '403 • Access Denied',
+          heading: 'You do not have permission to view this resource',
+          body: 'This administrative grievance record or department console is restricted to authorized CampusCare officers. If you believe this is an error, contact the University Grievance Office.'
+        },
+        '404': {
+          badge: '404 • Page Not Found',
+          heading: 'The requested grievance record could not be found',
+          body: 'The case reference or portal URL may have been archived, moved, or mistyped. Verify your OCMS reference number or return to the main portal.'
+        },
+        '500': {
+          badge: '500 • System Error',
+          heading: 'An unexpected institutional service error occurred',
+          body: 'Our grievance processing service encountered a temporary interruption. Your submitted data remains safe; please try again shortly or return home.'
+        }
+      };
+
+      var badgeEl = document.getElementById('err-badge');
+      var headingEl = document.getElementById('err-heading');
+      var bodyEl = document.getElementById('err-body');
+      var btns = document.querySelectorAll('[data-code]');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.getAttribute('data-code');
+          var s = states[code];
+          if (!s) return;
+          badgeEl.textContent = s.badge;
+          headingEl.textContent = s.heading;
+          bodyEl.textContent = s.body;
+          btns.forEach(function (b) {
+            b.classList.remove('bg-surface', 'text-primary-text', 'shadow-[0_1px_2px_rgba(16,24,40,0.04)]');
+            b.classList.add('text-secondary-text');
+          });
+          btn.classList.add('bg-surface', 'text-primary-text', 'shadow-[0_1px_2px_rgba(16,24,40,0.04)]');
+          btn.classList.remove('text-secondary-text');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
