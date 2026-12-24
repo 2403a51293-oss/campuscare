@@ -36,7 +36,7 @@ public class CustomAuthenticationFailureHandler extends SimpleUrlAuthenticationF
         } else if (exception instanceof DisabledException) {
             errorCode = "disabled";
         }
-        setDefaultFailureUrl("/login?error=" + errorCode);
-        super.onAuthenticationFailure(request, response, exception);
+        String loginPath = "admin".equalsIgnoreCase(request.getParameter("portal")) ? "/admin-login" : "/login";
+        response.sendRedirect(request.getContextPath() + loginPath + "?error=" + errorCode);
     }
 }

@@ -378,6 +378,29 @@ public class ComplaintServiceImpl implements ComplaintService {
 
     @Override
     @Transactional
+    public void resolveComplaintByAdmin(Long complaintId, User admin, String resolutionRemarks) {
+        if (resolutionRemarks == null || resolutionRemarks.trim().length() < 10) {
+            throw new InvalidOperationException("Resolution remarks must be at least 10 characters.");
+        }
+        Complaint complaint = getComplaintOrThrow(complaintId);
+        if (!complaint.getStatus().canTransitionTo(ComplaintStatus.RESOLVED)) {
+            throw new InvalidOperationException("This complaint cannot be resolved from its current status.");
+        }
+        complaint.setResolutionRemarks(resolutionRemarks.trim());
+        complaint.setResolvedAt(LocalDateTime.now());
+        complaint.setOverdue(false);
+        transitionStatus(complaint, ComplaintStatus.RESOLVED, admin,
+            "Resolved by administrator: " + resolutionRemarks.trim());
+        notificationService.notify(complaint.getUser(), complaint, NotificationType.COMPLAINT_RESOLVED,
+            "Complaint Resolved",
+            "Complaint " + complaint.getComplaintNumber() + " has been marked as resolved by the administrator.",
+            "/user/complaints/" + complaint.getId());
+        auditService.log(admin, "COMPLAINT_RESOLVED", "Complaint", String.valueOf(complaintId),
+            "Resolved by administrator: " + resolutionRemarks.trim(), null);
+    }
+
+    @Override
+    @Transactional
     public void closeComplaintByAdmin(Long complaintId, User admin, String remarks) {
         Complaint complaint = getComplaintOrThrow(complaintId);
         complaint.setClosedAt(LocalDateTime.now());

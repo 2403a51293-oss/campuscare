@@ -27,6 +27,11 @@ public class AuthController {
         return "auth/login";
     }
 
+    @GetMapping("/admin-login")
+    public String adminLogin() {
+        return "auth/admin-login";
+    }
+
     @GetMapping("/register")
     public String registerForm(Model model) {
         model.addAttribute("registrationRequest", new RegistrationRequest());

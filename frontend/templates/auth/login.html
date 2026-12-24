@@ -66,6 +66,7 @@
       <div th:if="${param.error != null and param.error[0] == 'invalid'}" class="alert alert-danger small">Invalid email or password.</div>
 
       <form th:action="@{/login}" method="post" data-loading="Signing in...">
+        <input type="hidden" name="portal" value="student">
         <div class="mb-3">
           <label class="form-label small fw-semibold" for="loginEmail">University Email</label>
           <input id="loginEmail" class="form-control" type="email" name="username" placeholder="name@university.edu" required autofocus>
@@ -90,6 +91,7 @@
       <div class="text-center mt-4 pt-3 border-top small text-secondary">
         Don't have a CampusCare account? <a th:href="@{/register}" class="fw-semibold text-decoration-none">Register</a>
       </div>
+      <div class="text-center mt-3 small"><a th:href="@{/admin-login}" class="fw-semibold text-decoration-none">Administrator sign in</a></div>
     </div>
   </main>
 </div>

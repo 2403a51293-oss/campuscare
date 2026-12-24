@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.net.URI;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
@@ -31,6 +32,15 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
                                         Authentication authentication) throws IOException, ServletException {
         String email = authentication.getName();
+        boolean adminPortalRequested = "admin".equalsIgnoreCase(request.getParameter("portal"));
+        boolean authenticatedAsAdmin = authentication.getAuthorities().stream()
+            .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+        if (adminPortalRequested && !authenticatedAsAdmin) {
+            SecurityContextHolder.clearContext();
+            if (request.getSession(false) != null) request.getSession(false).invalidate();
+            response.sendRedirect(request.getContextPath() + "/admin-login?error=admin-only");
+            return;
+        }
         userService.resetFailedLogins(email);
         try {
             var user = userService.getByEmail(email);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Administrator Sign In')}"></head>
+<body>
+<div class="auth-split">
+  <aside class="auth-brand-panel d-none d-lg-flex">
+    <div class="d-flex align-items-center justify-content-between">
+      <a th:href="@{/}" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none"><strong class="fs-5 fw-bold">CampusCare</strong></a>
+      <a th:href="@{/}" class="small text-decoration-none" style="color:#CBD5E1;">Back to Home</a>
+    </div>
+    <div class="my-auto py-4" style="max-width:480px;">
+      <div class="mb-3"><span class="badge rounded-pill" style="background:rgba(255,255,255,.14);color:#fff;">Restricted access</span></div>
+      <h2 class="auth-brand-title mb-3">Administrator Control Centre</h2>
+      <p class="mb-4" style="color:#94A3B8;font-size:.95rem;line-height:1.6;">Review every campus complaint, assign it to the responsible department, monitor progress, and close it after resolution.</p>
+      <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small" style="color:#CBD5E1;">
+        <li>✓ View and filter all student complaints</li>
+        <li>✓ Assign complaints to departments and employees</li>
+        <li>✓ Review evidence, updates, and resolution history</li>
+        <li>✓ Mark cases under review, reject, or close as resolved</li>
+      </ul>
+    </div>
+    <div class="pt-3 border-top small" style="border-color:rgba(255,255,255,.12)!important;color:#94A3B8;">Administrator access is limited to approved admin accounts.</div>
+  </aside>
+  <main class="auth-form-panel">
+    <div class="auth-card" style="max-width:440px;">
+      <div class="mb-3"><a th:href="@{/}" class="small text-decoration-none">← CampusCare Home</a></div>
+      <h1 class="h4 fw-bold mb-1">Administrator sign in</h1>
+      <p class="text-secondary small mb-4">Use your administrator account credentials. Student and employee accounts cannot enter this portal.</p>
+      <div th:if="${param.error != null and param.error[0] == 'admin-only'}" class="alert alert-danger small">Access denied. This login is only for administrator accounts.</div>
+      <div th:if="${param.error != null and param.error[0] == 'locked'}" class="alert alert-danger small">Account temporarily locked. Try again later or contact the system administrator.</div>
+      <div th:if="${param.error != null and param.error[0] == 'disabled'}" class="alert alert-danger small">This account is inactive. Contact the system administrator.</div>
+      <div th:if="${param.error != null and param.error[0] == 'invalid'}" class="alert alert-danger small">Invalid administrator email or password.</div>
+      <div th:if="${param.logout}" class="alert alert-success small">You have been signed out safely.</div>
+      <form th:action="@{/login}" method="post" data-loading="Verifying administrator...">
+        <input type="hidden" name="portal" value="admin">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold" for="adminEmail">Administrator email</label>
+          <input id="adminEmail" class="form-control" type="email" name="username" placeholder="admin@college.edu" required autofocus autocomplete="username">
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-semibold" for="adminPassword">Password</label>
+          <input id="adminPassword" class="form-control" type="password" name="password" placeholder="Enter administrator password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-auth-submit">Sign in to Admin Portal</button>
+      </form>
+      <div class="text-center mt-4 pt-3 border-top small text-secondary">Are you a student? <a th:href="@{/login}" class="fw-semibold text-decoration-none">Student sign in</a></div>
+    </div>
+  </main>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

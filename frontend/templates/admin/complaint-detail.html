@@ -114,10 +114,16 @@
 
           <div class="surface-card p-4 mb-4">
             <h3 class="h6 fw-bold mb-1">Administrative Actions</h3>
-            <p class="small text-secondary mb-3">Override lifecycle state or close with audit reason</p>
+            <p class="small text-secondary mb-3">Review, assign, resolve, reject, or close complaints with an audit trail</p>
             <div class="d-flex flex-wrap gap-2 mb-3">
               <form th:if="${complaint.status.name() == 'SUBMITTED'}" th:action="@{/admin/complaints/{id}/review(id=${complaint.id})}" method="post">
                 <button class="btn btn-outline-secondary btn-sm">Under Review</button>
+              </form>
+              <form th:if="${complaint.status.name() == 'SUBMITTED' or complaint.status.name() == 'UNDER_REVIEW' or complaint.status.name() == 'ASSIGNED' or complaint.status.name() == 'IN_PROGRESS' or complaint.status.name() == 'REOPENED'}"
+                    th:action="@{/admin/complaints/{id}/resolve(id=${complaint.id})}" method="post" class="w-100 mt-2" data-confirm="Mark this complaint as resolved? The student will be notified.">
+                <label class="form-label small fw-semibold">Resolution summary (minimum 10 characters)</label>
+                <textarea name="resolutionRemarks" class="form-control form-control-sm mb-2" rows="3" minlength="10" maxlength="2000" required placeholder="Describe the action taken to resolve this complaint..."></textarea>
+                <button class="btn btn-success btn-sm w-100">Mark Complaint Resolved</button>
               </form>
               <form th:if="${complaint.status.name() == 'RESOLVED'}" th:action="@{/admin/complaints/{id}/close(id=${complaint.id})}" method="post" data-confirm="Close this resolved complaint?">
                 <button class="btn btn-success btn-sm">Close Case</button>

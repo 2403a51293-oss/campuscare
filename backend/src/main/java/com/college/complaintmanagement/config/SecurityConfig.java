@@ -35,7 +35,7 @@ public class SecurityConfig {
                                                    CustomAuthenticationFailureHandler failureHandler) throws Exception {
         http.authenticationProvider(authenticationProvider)
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/register", "/forgot-password",
+                .requestMatchers("/", "/login", "/admin-login", "/register", "/forgot-password",
                     "/css/**", "/js/**", "/images/**", "/icons/**", "/error/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/user/**").hasRole("USER")

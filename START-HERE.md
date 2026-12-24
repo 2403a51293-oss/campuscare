@@ -21,6 +21,7 @@
    The launcher changes into the correct `backend` folder automatically. You do not need to type `cd backend`.
 7. Keep the terminal window open. Wait for `Tomcat started on port 8080` and `Started ComplaintManagementApplication`.
 8. Open **http://localhost:8080** in your browser.
+9. Use **Student Sign In** for student accounts or **Admin Sign In** for the administrator portal (`http://localhost:8080/admin-login`). The admin account is bootstrapped from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`; public registration cannot create an administrator.
 
 ## VS Code terminal commands (manual)
 Run these from the project root:
@@ -44,6 +45,8 @@ To run the automated tests separately:
 - Check MySQL is running and that the database credentials in `.env` are correct.
 
 ## Features included
+- Separate student and administrator sign-in pages with server-side role enforcement.
+- Admin can view/filter all complaints, assign staff, mark complaints under review, resolve or reject cases, and close resolved cases. Students receive a notification when an administrator resolves a complaint.
 - Role-based student/member, employee, and administrator portals.
 - Complaint submission with priority, category, department, location, and image evidence.
 - Complaint reference IDs, status timeline, progress comments, resolution proof, confirmation/reopen flow, and feedback.

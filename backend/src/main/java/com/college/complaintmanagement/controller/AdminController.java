@@ -226,6 +226,20 @@ public class AdminController {
         return "redirect:/admin/complaints/" + id;
     }
 
+    @PostMapping("/complaints/{id}/resolve")
+    public String resolve(@PathVariable Long id,
+                          @RequestParam String resolutionRemarks,
+                          @AuthenticationPrincipal CustomUserDetails principal,
+                          RedirectAttributes redirect) {
+        try {
+            complaintService.resolveComplaintByAdmin(id, userService.getById(principal.getId()), resolutionRemarks);
+            redirect.addFlashAttribute("success", "Complaint marked as resolved and the student has been notified.");
+        } catch (InvalidOperationException ex) {
+            redirect.addFlashAttribute("error", ex.getMessage());
+        }
+        return "redirect:/admin/complaints/" + id;
+    }
+
     @PostMapping("/complaints/{id}/close")
     public String close(@PathVariable Long id,
                         @RequestParam(required = false) String remarks,

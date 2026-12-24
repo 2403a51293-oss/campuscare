@@ -29,6 +29,7 @@ public interface ComplaintService {
     void assignComplaint(Long complaintId, AssignmentRequest request, User admin);
     void rejectComplaint(Long complaintId, String reason, User admin);
     void closeComplaintByAdmin(Long complaintId, User admin, String remarks);
+    void resolveComplaintByAdmin(Long complaintId, User admin, String resolutionRemarks);
     void acceptAndStartWork(Long complaintId, User employee, String remarks);
     void addProgressUpdate(Long complaintId, User employee, String progressNote);
     void resolveComplaint(Long complaintId, ResolutionRequest request, List<MultipartFile> proofImages, User employee);
